@@ -1,0 +1,2765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorium Kuantum: Foton &amp; Dualitas Gelombang-Partikel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #070d19;
+      --bg-secondary: #0f172a;
+      --bg-panel: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: #f1f5f9;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Custom Compact Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      background: #1e293b;
+      border-radius: 999px;
+      outline: none;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      cursor: pointer;
+      border: 2px solid #f8fafc;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      cursor: pointer;
+      border: 2px solid #f8fafc;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+    }
+
+    .tab-btn {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.14));
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 3px 12px -2px rgba(56, 189, 248, 0.28);
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070d19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- ======================================================================== -->
+  <!-- HEADER RINGKAS & NAVIGASI 5 MODUL                                        -->
+  <!-- ======================================================================== -->
+  <header class="bg-[#0b1324]/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-[1520px] mx-auto px-3 sm:px-5 py-2">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <!-- Logo Kustom: Paket Gelombang Kuantum & Tangga Energi Foton (Bukan Orbit Elektron) -->
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 border border-sky-400/45 flex items-center justify-center shadow-md shadow-sky-500/15 shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="qWaveGrad" x1="3" y1="15" x2="37" y2="15" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25" />
+                  <stop offset="45%" stop-color="#38bdf8" />
+                  <stop offset="80%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.3" />
+                </linearGradient>
+              </defs>
+              <!-- Tangga Tingkat Energi Kuantum E_n = nhf -->
+              <path d="M5 33 H13 V28 H21 V23 H29 V18 H36" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+              <!-- Selubung & Paket Gelombang Kuantum -->
+              <path d="M4 14 C 10 14, 13 4, 20 4 C 27 4, 30 14, 36 14" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.1" stroke-dasharray="2 2" />
+              <path d="M4 14 C 7 14, 9 11, 11 14 C 13 17, 15 6, 17 14 C 19 22, 21 5, 23 14 C 25 23, 27 8, 29 14 C 31 19, 33 12, 36 14" stroke="url(#qWaveGrad)" stroke-width="2.1" stroke-linecap="round" />
+              <circle cx="23" cy="14" r="2.2" fill="#fbbf24" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-100 leading-tight">
+              Laboratorium Kuantum: Foton &amp; Dualitas Gelombang-Partikel
+            </h1>
+            <p class="text-[11px] text-slate-400 hidden sm:block">
+              Simulasi Interaktif 2D Fisika Modern
+            </p>
+          </div>
+        </div>
+
+        <!-- Konstanta Referensi -->
+        <div class="flex flex-wrap items-center gap-2 text-[10.5px] font-mono-tech text-slate-300 bg-slate-900/90 px-2.5 py-1 rounded-lg border border-slate-800">
+          <span class="text-sky-400 font-semibold">Konstanta:</span>
+          <span>h = 6,626×10<sup>−34</sup> J·s</span>
+          <span class="text-slate-600">|</span>
+          <span>ħ = 1,055×10<sup>−34</sup> J·s</span>
+          <span class="text-slate-600">|</span>
+          <span>hc = 1240 eV·nm</span>
+        </div>
+      </div>
+
+      <!-- Navigasi 5 Modul -->
+      <nav aria-label="Modul Eksperimen Kuantum" class="mt-2 flex gap-1.5 overflow-x-auto pb-0.5">
+        <button data-tab="0" class="tab-btn active shrink-0 px-2.5 py-1 rounded-lg border border-slate-700/80 bg-slate-800/60 text-[11.5px] font-medium text-slate-300 hover:text-white flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded bg-amber-500/20 text-amber-300 flex items-center justify-center text-[10px] font-bold">1</span>
+          <span>Radiasi Benda Hitam &amp; Planck</span>
+        </button>
+        <button data-tab="1" class="tab-btn shrink-0 px-2.5 py-1 rounded-lg border border-slate-700/80 bg-slate-800/60 text-[11.5px] font-medium text-slate-300 hover:text-white flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px] font-bold">2</span>
+          <span>Efek Fotolistrik (Einstein)</span>
+        </button>
+        <button data-tab="2" class="tab-btn shrink-0 px-2.5 py-1 rounded-lg border border-slate-700/80 bg-slate-800/60 text-[11.5px] font-medium text-slate-300 hover:text-white flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded bg-purple-500/20 text-purple-300 flex items-center justify-center text-[10px] font-bold">3</span>
+          <span>Hamburan Compton</span>
+        </button>
+        <button data-tab="3" class="tab-btn shrink-0 px-2.5 py-1 rounded-lg border border-slate-700/80 bg-slate-800/60 text-[11.5px] font-medium text-slate-300 hover:text-white flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[10px] font-bold">4</span>
+          <span>Dualitas &amp; Celah Ganda</span>
+        </button>
+        <button data-tab="4" class="tab-btn shrink-0 px-2.5 py-1 rounded-lg border border-slate-700/80 bg-slate-800/60 text-[11.5px] font-medium text-slate-300 hover:text-white flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded bg-rose-500/20 text-rose-300 flex items-center justify-center text-[10px] font-bold">5</span>
+          <span>Ketidakpastian Heisenberg</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================================================================== -->
+  <!-- MAIN WORKSPACE COMPACT:                                                  -->
+  <!-- BARIS 1 (GRID 12 KOLOM):                                                 -->
+  <!--   - KIRI (8 KOLOM): VISUALISASI SIMULASI 2D + GRAFIK FISIS (~260px)      -->
+  <!--   - KANAN (4 KOLOM): PANEL KONTROL PARAMETER & PEMBACAAN REAL-TIME       -->
+  <!-- BARIS 2 (GRID 2 KOLOM HORIZONTAL SEJAJAR):                               -->
+  <!--   - KIRI: SEJARAH SINGKAT & IMPLIKASI FISIS                              -->
+  <!--   - KANAN: KOTAK ANTI-MISKONSEPSI                                        -->
+  <!-- ======================================================================== -->
+  <main class="flex-1 max-w-[1520px] w-full mx-auto px-3 sm:px-5 py-3 space-y-3">
+
+    <!-- BARIS 1: GRID 12 KOLOM COMPACT -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+
+      <!-- KOLOM KIRI (8 KOLOM): AREA VISUALISASI SIMULASI 2D + GRAFIK FISIS -->
+      <section class="lg:col-span-8 bg-[#111827] border border-slate-800 rounded-xl p-3 shadow-lg flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+          <div>
+            <h2 id="moduleTitle" class="text-xs sm:text-sm font-bold text-sky-300 leading-snug">
+              Modul 1: Radiasi Benda Hitam &amp; Hipotesis Kuantisasi Planck
+            </h2>
+            <p id="moduleSubtitle" class="text-[11px] text-slate-400">
+              Rongga benda hitam &amp; tingkat energi osilator Eₙ = nhf serta perbandingan kurva Planck vs Rayleigh-Jeans
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Simulasi 2D Real-Time
+          </span>
+        </div>
+
+        <!-- Dua Kanvas Sejajar Horizontal dengan Tinggi Ringkas (~255px) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
+          <!-- Kanvas Simulasi Utama (7/12 dari kolom kiri) -->
+          <div id="simCanvasContainer" class="md:col-span-7 relative w-full h-[255px] rounded-lg overflow-hidden bg-[#060b16] border border-slate-800">
+            <canvas id="simCanvas" class="block w-full h-full"></canvas>
+          </div>
+
+          <!-- Kanvas Grafik Pendamping (5/12 dari kolom kiri) -->
+          <div class="md:col-span-5 flex flex-col bg-[#080e1c] border border-slate-800 rounded-lg p-2">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span id="graphTitle" class="text-[10.5px] font-bold text-sky-300 truncate">
+                Spektrum Radiasi I(λ) vs λ
+              </span>
+              <span id="graphBadge" class="text-[9.5px] font-mono-tech px-1.5 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700 shrink-0">
+                Planck vs Klasik
+              </span>
+              <!-- Pemilih Jenis Grafik Khusus Modul 2: Efek Fotolistrik -->
+              <div id="peGraphSelector" class="hidden flex items-center gap-0.5 bg-slate-900 p-0.5 rounded border border-slate-700 shrink-0">
+                <button type="button" id="peBtnGraphKmax" onclick="setPEGraphMode('kmax')" class="px-1.5 py-0.5 rounded text-[9px] font-mono-tech font-semibold bg-sky-500/25 text-sky-200 border border-sky-400/50 transition">
+                  K_max vs f
+                </button>
+                <button type="button" id="peBtnGraphIV" onclick="setPEGraphMode('iv')" class="px-1.5 py-0.5 rounded text-[9px] font-mono-tech font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
+                  Arus I vs ΔV
+                </button>
+              </div>
+            </div>
+            <div id="graphCanvasContainer" class="relative w-full h-[224px] rounded overflow-hidden bg-[#060b16]">
+              <canvas id="graphCanvas" class="block w-full h-full"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bar Observasi Fisis Singkat -->
+        <div class="mt-2 bg-slate-900/90 border border-slate-800/90 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-300 leading-snug">
+          <span class="font-semibold text-sky-400">Observasi:</span>
+          <span id="physicsInsightText">
+            Pada suhu T = 4000 K, puncak radiasi berada pada λ_maks = 0,725 μm sesuai Hukum Pergeseran Wien.
+          </span>
+        </div>
+      </section>
+
+      <!-- KOLOM KANAN (4 KOLOM): PANEL KONTROL PARAMETER & NILAI FISIS REAL-TIME -->
+      <aside class="lg:col-span-4 bg-[#111827] border border-slate-800 rounded-xl p-3 shadow-lg flex flex-col justify-between">
+
+        <!-- KONTROL MODUL 1 -->
+        <div id="controls-0" class="control-panel flex-1 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2">
+              <h3 class="text-xs font-bold text-slate-100">Kontrol Benda Hitam</h3>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono-tech">Eₙ = nhf</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center text-[11px]">
+                <label for="bbTempSlider" class="font-medium text-slate-300">Suhu Mutlak Rongga (T)</label>
+                <span id="bbTempVal" class="font-mono-tech font-bold text-amber-300 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-700">4000 K</span>
+              </div>
+              <input type="range" id="bbTempSlider" min="1000" max="6500" step="50" value="4000" />
+              <div class="grid grid-cols-4 gap-1 pt-0.5">
+                <button type="button" onclick="setBBTemp(1500)" class="py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[9.5px] font-medium text-orange-300 transition">1500 K</button>
+                <button type="button" onclick="setBBTemp(3500)" class="py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[9.5px] font-medium text-red-300 transition">3500 K</button>
+                <button type="button" onclick="setBBTemp(5800)" class="py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[9.5px] font-medium text-yellow-200 transition">5800 K</button>
+                <button type="button" onclick="setBBTemp(6500)" class="py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[9.5px] font-medium text-sky-300 transition">6500 K</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="bg-slate-900/90 border border-slate-800 px-2.5 py-1.5 rounded-lg flex items-center justify-between">
+              <div>
+                <div class="text-[10.5px] font-semibold text-rose-300">Kurva Klasik Rayleigh-Jeans</div>
+                <div class="text-[9.5px] text-slate-400">Tampilkan Bencana Ultraviolet</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="bbRjToggle" class="sr-only peer" checked />
+                <div class="w-8 h-4 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-rose-500"></div>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 text-center">
+              <div class="bg-slate-900/90 border border-slate-800 p-1.5 rounded-lg">
+                <div class="text-[9.5px] text-slate-400">Puncak Wien (λ<sub>maks</sub>)</div>
+                <div id="bbLambdaMax" class="text-xs font-mono-tech font-bold text-sky-300">0,725 μm</div>
+              </div>
+              <div class="bg-slate-900/90 border border-slate-800 p-1.5 rounded-lg">
+                <div class="text-[9.5px] text-slate-400">Intensitas Total (σT⁴)</div>
+                <div id="bbIntensityAbs" class="text-xs font-mono-tech font-bold text-emerald-300">14,52 MW/m²</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KONTROL MODUL 2: EFEK FOTOLISTRIK -->
+        <div id="controls-1" class="control-panel hidden flex-1 flex flex-col justify-between gap-1.5">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-800 pb-1 mb-1.5">
+              <h3 class="text-xs font-bold text-slate-100">Kontrol Efek Fotolistrik</h3>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-mono-tech">K_max = hf − φ</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div>
+                <label for="peMetalSelect" class="block text-[10.5px] font-medium text-slate-300 mb-0.5">Logam Target Katoda Kiri (φ)</label>
+                <select id="peMetalSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] font-medium text-slate-100 focus:outline-none focus:border-sky-400">
+                  <option value="2.46" data-name="Natrium (Na)" selected>Natrium (Na) — φ = 2,46 eV (f_c = 5,95×10¹⁴ Hz)</option>
+                  <option value="4.31" data-name="Seng (Zn)">Seng (Zn) — φ = 4,31 eV (f_c = 10,42×10¹⁴ Hz)</option>
+                  <option value="4.70" data-name="Tembaga (Cu)">Tembaga (Cu) — φ = 4,70 eV (f_c = 11,36×10¹⁴ Hz)</option>
+                  <option value="6.35" data-name="Platina (Pt)">Platina (Pt) — φ = 6,35 eV (f_c = 15,35×10¹⁴ Hz)</option>
+                </select>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center text-[10.5px] gap-1">
+                  <label for="peFreqSlider" class="font-medium text-slate-300">Frekuensi Cahaya (f)</label>
+                  <div class="flex items-center gap-1.5">
+                    <span id="peFreqBadge" class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[9px] font-mono-tech font-semibold bg-slate-900 border border-slate-700 text-purple-300">
+                      <span id="peFreqDot" class="w-2 h-2 rounded-full inline-block" style="background-color: #9671f7;"></span>
+                      <span id="peFreqRegion">UV</span>
+                    </span>
+                    <span id="peFreqVal" class="font-mono-tech font-bold text-slate-100">8,50×10¹⁴ Hz</span>
+                  </div>
+                </div>
+                <input type="range" id="peFreqSlider" min="1.0" max="20.0" step="0.1" value="8.5" />
+                <div id="peFreqSpectrumBar" class="h-1.5 w-full rounded-full mt-0.5 border border-slate-700/70"></div>
+                <div class="relative h-3 w-full text-[8.5px] font-mono-tech text-slate-400 select-none mt-0.5">
+                  <span style="left: 7.9%;" class="absolute -translate-x-1/2 text-rose-400/90">IR</span>
+                  <span style="left: 25%;" class="absolute -translate-x-1/2 text-emerald-300/90">Tampak</span>
+                  <span style="left: 67%;" class="absolute -translate-x-1/2 text-purple-300/90">UV (f &gt; 7,5)</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="flex justify-between items-center text-[10px]">
+                    <label for="peIntensitySlider" class="text-slate-300">Intensitas</label>
+                    <span id="peIntensityVal" class="font-mono-tech font-bold text-amber-300">70%</span>
+                  </div>
+                  <input type="range" id="peIntensitySlider" min="10" max="100" step="5" value="70" />
+                </div>
+                <div>
+                  <div class="flex justify-between items-center text-[10px]">
+                    <label for="peVoltageSlider" class="text-slate-300">Tegangan ΔV</label>
+                    <span id="peVoltageVal" class="font-mono-tech font-bold text-sky-300">+1,00 V</span>
+                  </div>
+                  <input type="range" id="peVoltageSlider" min="-4.0" max="4.0" step="0.1" value="1.0" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1 text-center pt-1">
+            <div class="bg-slate-900/90 border border-slate-800 p-1 rounded-lg">
+              <div class="text-[8.5px] text-slate-400">Energi hf</div>
+              <div id="pePhotonE" class="text-[10.5px] font-mono-tech font-bold text-sky-300">3,52 eV</div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 p-1 rounded-lg">
+              <div class="text-[8.5px] text-slate-400">K<sub>max</sub></div>
+              <div id="peKmax" class="text-[10.5px] font-mono-tech font-bold text-emerald-300">1,06 eV</div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 p-1 rounded-lg">
+              <div class="text-[8.5px] text-slate-400">Ambang f<sub>c</sub></div>
+              <div id="peF0" class="text-[10.5px] font-mono-tech font-bold text-purple-300">5,95×10¹⁴</div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 p-1 rounded-lg">
+              <div class="text-[8.5px] text-slate-400">Henti V<sub>s</sub></div>
+              <div id="peVstop" class="text-[10.5px] font-mono-tech font-bold text-rose-300">1,06 V</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KONTROL MODUL 3: HAMBURAN COMPTON -->
+        <div id="controls-2" class="control-panel hidden flex-1 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2">
+              <h3 class="text-xs font-bold text-slate-100">Kontrol Hamburan Compton</h3>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30 font-mono-tech">p = p' + p_e</span>
+            </div>
+
+            <div class="space-y-2">
+              <div>
+                <div class="flex justify-between items-center text-[11px]">
+                  <label for="compAngleSlider" class="font-medium text-slate-300">Sudut Hamburan Foton (θ)</label>
+                  <span id="compAngleVal" class="font-mono-tech font-bold text-sky-300 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-700">60°</span>
+                </div>
+                <input type="range" id="compAngleSlider" min="0" max="180" step="1" value="60" />
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center text-[11px]">
+                  <label for="compLambda0Slider" class="font-medium text-slate-300">Panjang Gelombang Datang (λ₀)</label>
+                  <span id="compLambda0Val" class="font-mono-tech font-bold text-purple-300 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-700">0,071 nm</span>
+                </div>
+                <input type="range" id="compLambda0Slider" min="0.020" max="0.150" step="0.001" value="0.071" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5 text-center">
+            <div class="bg-slate-900/90 border border-slate-800 p-1.5 rounded-lg">
+              <div class="text-[9px] text-slate-400">Pergeseran Δλ = λ' − λ₀</div>
+              <div id="compDeltaL" class="text-[11px] font-mono-tech font-bold text-amber-300">0,00121 nm</div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 p-1.5 rounded-lg">
+              <div class="text-[9px] text-slate-400">λ Terhambur (λ')</div>
+              <div id="compLambdaPrime" class="text-[11px] font-mono-tech font-bold text-sky-300">0,07221 nm</div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 p-1.5 rounded-lg">
+              <div class="text-[9px] text-slate-400">K<sub>e</sub> Elektron Pental</div>
+              <div id="compKe" class="text-[11px] font-mono-tech font-bold text-emerald-300">0,29 keV</div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 p-1.5 rounded-lg">
+              <div class="text-[9px] text-slate-400">Sudut Pental Elektron (φ)</div>
+              <div id="compPhi" class="text-[11px] font-mono-tech font-bold text-rose-300">59,1°</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KONTROL MODUL 4: DUALITAS & CELAH GANDA -->
+        <div id="controls-3" class="control-panel hidden flex-1 flex flex-col justify-between gap-1.5">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-800 pb-1 mb-1.5">
+              <h3 class="text-xs font-bold text-slate-100">Kontrol Dualitas &amp; Celah Ganda</h3>
+              <div class="flex gap-1 bg-slate-900 p-0.5 rounded border border-slate-800">
+                <button type="button" id="dsModeSlitBtn" onclick="setDSViewMode('slit')" class="px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 transition">Celah Ganda</button>
+                <button type="button" id="dsModePacketBtn" onclick="setDSViewMode('packet')" class="px-1.5 py-0.5 rounded text-[9.5px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">Paket v<sub>g</sub></button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div>
+                <div class="flex justify-between items-center text-[10.5px]">
+                  <label for="dsMomentumSlider" class="font-medium text-slate-300">Momentum Berkas (p = h/λ)</label>
+                  <span id="dsMomentumVal" class="font-mono-tech font-bold text-emerald-300">9,11×10⁻²⁴ N·s</span>
+                </div>
+                <input type="range" id="dsMomentumSlider" min="30" max="95" step="5" value="55" />
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center text-[10.5px]">
+                  <label for="dsSlitDistSlider" class="font-medium text-slate-300">Jarak Antar Celah (d)</label>
+                  <span id="dsSlitDistVal" class="font-mono-tech font-bold text-sky-300">1,00 d₀</span>
+                </div>
+                <input type="range" id="dsSlitDistSlider" min="0.65" max="1.55" step="0.05" value="1.00" />
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="grid grid-cols-3 gap-1">
+              <button type="button" onclick="fireSingleDSParticle()" class="py-1 px-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-semibold text-sky-300 transition">+1 Partikel</button>
+              <button type="button" id="dsStreamBtn" onclick="toggleDSStream()" class="py-1 px-1.5 rounded bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/50 text-[10px] font-semibold text-white transition">Aliran: ON</button>
+              <button type="button" onclick="resetDSScreen()" class="py-1 px-1.5 rounded bg-slate-800 hover:bg-rose-950/60 border border-slate-700 text-[10px] font-semibold text-rose-300 transition">Reset (<span id="dsCountBadge">0</span>)</button>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-800 px-2.5 py-1 rounded-lg flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-semibold text-amber-300">Detektor Pengamat Celah</div>
+                <div class="text-[9px] text-slate-400">Amati lintasan celah partikel</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="dsDetectorToggle" class="sr-only peer" />
+                <div class="w-8 h-4 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-amber-500"></div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- KONTROL MODUL 5: PRINSIP KETIDAKPASTIAN HEISENBERG (DIFRAKSI CELAH TUNGGAL) -->
+        <div id="controls-4" class="control-panel hidden flex-1 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2">
+              <h3 class="text-xs font-bold text-slate-100">Kontrol Difraksi Celah Tunggal</h3>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 font-mono-tech">Δx · Δp_x ≥ ħ/2</span>
+            </div>
+
+            <div class="space-y-2">
+              <div>
+                <div class="flex justify-between items-center text-[11px]">
+                  <label for="heisSlitSlider" class="font-medium text-slate-300">Lebar Celah Tunggal (a = Δy)</label>
+                  <span id="heisSlitVal" class="font-mono-tech font-bold text-emerald-300 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-700">1,00 a₀</span>
+                </div>
+                <input type="range" id="heisSlitSlider" min="0.40" max="2.40" step="0.05" value="1.00" />
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center text-[11px]">
+                  <label for="heisLambdaSlider" class="font-medium text-slate-300">Panjang Gelombang Berkas (λ)</label>
+                  <span id="heisLambdaVal" class="font-mono-tech font-bold text-sky-300 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-700">500 nm</span>
+                </div>
+                <input type="range" id="heisLambdaSlider" min="380" max="700" step="10" value="500" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 text-center">
+            <div class="bg-slate-900/90 border border-slate-800 p-1.5 rounded-lg">
+              <div class="text-[9px] text-slate-400">Ketidakpastian Δy</div>
+              <div id="heisDyVal" class="text-[11px] font-mono-tech font-bold text-emerald-300">1,00 a₀</div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 p-1.5 rounded-lg">
+              <div class="text-[9px] text-slate-400">Sebaran Δp<sub>y</sub></div>
+              <div id="heisDpyVal" class="text-[11px] font-mono-tech font-bold text-amber-300">0,50 ħ/a₀</div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 p-1.5 rounded-lg">
+              <div class="text-[9px] text-slate-400">Hasil Δy · Δp<sub>y</sub></div>
+              <div id="heisProdVal" class="text-[11px] font-mono-tech font-bold text-sky-300">0,50 ħ</div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- BARIS 2: GRID HORIZONTAL 2 KOLOM SEJAJAR DI BAWAH AREA SIMULASI        -->
+    <!-- ====================================================================== -->
+    <section aria-label="Ringkasan Sejarah, Implikasi Fisis, dan Anti-Miskonsepsi" class="grid grid-cols-1 md:grid-cols-2 gap-3 items-stretch">
+
+      <!-- BOX KIRI: SEJARAH SINGKAT & IMPLIKASI FISIS -->
+      <article class="bg-gradient-to-br from-[#0e1d36] to-[#0b1528] border border-sky-500/30 rounded-xl p-3.5 shadow-md flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 shrink-0">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3 class="text-xs sm:text-sm font-bold text-sky-200">Sejarah Singkat &amp; Implikasi Fisis</h3>
+            </div>
+            <span id="cardFormulaPill" class="text-[10px] font-mono-tech px-2 py-0.5 rounded bg-sky-950/90 text-emerald-300 border border-emerald-500/30 shrink-0">
+              Eₙ = nhf
+            </span>
+          </div>
+          <p id="cardHistoryImplicationText" class="text-xs leading-relaxed text-slate-300"></p>
+        </div>
+        <div id="cardHistoryRef" class="mt-2 pt-1.5 border-t border-slate-800/80 text-[10.5px] font-mono-tech text-sky-400/90"></div>
+      </article>
+
+      <!-- BOX KANAN: KOTAK ANTI-MISKONSEPSI -->
+      <article class="bg-gradient-to-br from-[#23141d] to-[#17111c] border border-amber-500/35 rounded-xl p-3.5 shadow-md flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <div class="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-400/45 flex items-center justify-center text-amber-300 shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="text-xs sm:text-sm font-bold text-amber-300">Kotak Anti-Miskonsepsi</h3>
+          </div>
+          <div class="space-y-1.5 text-xs leading-relaxed">
+            <p class="text-rose-300">
+              <span class="font-bold text-[10px] uppercase tracking-wider bg-rose-500/15 px-1.5 py-0.5 rounded mr-1">Keliru:</span>
+              <span id="cardMythText"></span>
+            </p>
+            <p class="text-emerald-200">
+              <span class="font-bold text-[10px] uppercase tracking-wider bg-emerald-500/15 text-emerald-300 px-1.5 py-0.5 rounded mr-1">Fakta Fisis:</span>
+              <span id="cardFactText"></span>
+            </p>
+          </div>
+        </div>
+        <div class="mt-2 pt-1.5 border-t border-slate-800/80 text-[10.5px] text-amber-300/85">
+          Uji langsung melalui pengaturan parameter pada panel kontrol di atas.
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+
+  <!-- ======================================================================== -->
+  <!-- CATATAN KAKI (FOOTER) WAJIB                                              -->
+  <!-- ======================================================================== -->
+  <footer class="w-full py-2.5 px-4 text-center border-t border-slate-800/70 bg-[#050a14]">
+    <p style="color: #5f8794; opacity: 0.85;" class="text-xs font-medium tracking-wide">
+      Laboratorium Kuantum: Foton &amp; Dualitas Gelombang-Partikel - Eko Sujarwanto - Pendidikan Fisika - Universitas Siliwangi
+    </p>
+  </footer>
+
+  <script>
+    // ============================================================================
+    // KONSTANTA FISIKA FUNDAMENTAL & DATA KONTEN 5 MODUL
+    // ============================================================================
+    const PHYS = {
+      h: 6.626e-34,        // J·s
+      hbar: 1.0546e-34,    // J·s
+      c: 3.00e8,           // m/s
+      e: 1.602e-19,        // C
+      me: 9.109e-31,       // kg
+      kB: 1.381e-23,       // J/K
+      sigma: 5.670e-8,     // W/(m^2 K^4)
+      wienB: 2.898e-3,     // m·K
+      h_eVs: 4.1357e-15,   // eV·s
+      hc_eV_nm: 1240,      // eV·nm
+      lambdaC_nm: 0.00243  // nm (Compton wavelength)
+    };
+
+    const MODULE_DATA = [
+      {
+        title: "Modul 1: Radiasi Benda Hitam & Hipotesis Kuantisasi Planck",
+        subtitle: "Rongga benda hitam & tingkat energi osilator Eₙ = nhf serta kurva spektrum Planck vs Rayleigh-Jeans",
+        graphTitle: "Spektrum Radiasi I(λ) vs λ",
+        graphBadge: "Planck vs Klasik",
+        formulaPill: "Eₙ = nhf  |  λ_maks·T = 2,898×10⁻³ m·K",
+        historyImplicationText: "Pada Desember 1900, Max Planck memecahkan anomali spektrum radiasi benda hitam yang gagal dijelaskan teori gelombang klasik (Bencana Ultraviolet Rayleigh-Jeans). Dengan mengandaikan energi osilator dinding rongga hanya dapat mengambil nilai diskrit Eₙ = nhf, Planck melahirkan fisika kuantum dan meruntuhkan pandangan klasik bahwa energi selalu terbagi secara kontinu.",
+        historyRef: "Tokoh: Max Planck (1900), Wilhelm Wien (1893)",
+        mythText: "“Benda hitam” selalu berwarna hitam pekat dan tidak pernah memancarkan cahaya tampak.",
+        factText: "Benda hitam adalah penyerap sekaligus pemancar radiasi termal ideal. Warna cahayanya bergantung pada suhu mutlak T: merah redup pada 1500–3500 K, putih kekuningan pada 5800 K (Matahari), dan kebiruan pada 6500 K."
+      },
+      {
+        title: "Modul 2: Efek Fotolistrik (Teori Kuantum Cahaya Einstein)",
+        subtitle: "Sorotan foton dari kanan menuju Katoda kiri (K_max = hf − φ) & grafik linearitas frekuensi",
+        graphTitle: "Linearitas K_max (eV) vs Frekuensi f",
+        graphBadge: "Kemiringan = h",
+        formulaPill: "K_max = hf − φ = eV_s",
+        historyImplicationText: "Gejala emisi elektron oleh cahaya ditemukan Heinrich Hertz (1887) dan dijelaskan Albert Einstein (1905) melalui hipotesis kuantum cahaya (foton berenergi E = hf), lalu diverifikasi presisi oleh Robert Millikan (1916). Fenomena ini membuktikan sifat partikel cahaya: kemiringan grafik linear K_max vs f bernilai universal sama dengan konstanta Planck h untuk semua jenis logam.",
+        historyRef: "Tokoh: Albert Einstein (1905), Heinrich Hertz (1887), R. Millikan (1916)",
+        mythText: "Memperbesar intensitas (kecerahan) cahaya akan meningkatkan energi kinetik maksimum fotoelektron atau melepaskan elektron di bawah frekuensi ambang f_c.",
+        factText: "Intensitas hanya menambah laju jumlah foton per detik (arus jenuh). Energi tiap foton ditentukan oleh frekuensi (E = hf); bila f < f_c, elektron tidak akan terlepas seberapa pun terangnya cahaya."
+      },
+      {
+        title: "Modul 3: Hamburan Compton (Momentum Foton & Tumbukan Relativistik)",
+        subtitle: "Tumbukan elastis foton sinar-X (λ₀) dengan elektron bebas & vektor kekekalan momentum p = p' + p_e",
+        graphTitle: "Spektrum Hamburan I(λ): Puncak λ₀ & λ'",
+        graphBadge: "Δλ = λ_C(1 − cos θ)",
+        formulaPill: "λ' − λ₀ = (h/mₑc)(1 − cos θ)",
+        historyImplicationText: "Pada tahun 1923, Arthur H. Compton menembakkan sinar-X monokromatik ke sasaran grafit dan menemukan adanya pergeseran panjang gelombang terhambur λ' > λ₀. Hasil ini membuktikan bahwa foton memiliki momentum linear p = h/λ = E/c dan mematuhi hukum kekekalan energi serta momentum vektor relativistik p = p' + p_e selayaknya tumbukan dua partikel.",
+        historyRef: "Tokoh: Arthur H. Compton (1923), Peter Debye (1923)",
+        mythText: "Karena foton membawa momentum p = h/λ dan dapat memantulkan elektron, maka foton memiliki massa diam kecil seperti bola biliar.",
+        factText: "Foton bermassa diam tepat nol (m₀ = 0) dan selalu bergerak pada kelajuan c di ruang hampa; momentumnya muncul dari energi relativistik murni E = pc = hf."
+      },
+      {
+        title: "Modul 4: Dualitas Gelombang-Partikel & Interferensi Celah Ganda",
+        subtitle: "Gelombang materi de Broglie (λ = h/p), akumulasi elektron tunggal, & paket gelombang v_g = dω/dk",
+        graphTitle: "Distribusi Intensitas Interferensi I(y)",
+        graphBadge: "d sin θ = mλ",
+        formulaPill: "λ = h / p  |  v_g = dω / dk",
+        historyImplicationText: "Pada 1923, Louis de Broglie mengusulkan bahwa partikel materi juga bersifat gelombang dengan λ = h/p, yang dibuktikan melalui difraksi elektron oleh Davisson & Germer (1927) dan eksperimen celah ganda elektron tunggal oleh Tonomura (1989). Ini menyatukan materi dan cahaya dalam dualitas gelombang-partikel serta konsep paket gelombang terlokalisasi.",
+        historyRef: "Tokoh: Louis de Broglie (1923), Davisson & Germer (1927), A. Tonomura (1989)",
+        mythText: "Pola interferensi celah ganda terbentuk karena banyak elektron saling bertumbukan saat melewati celah.",
+        factText: "Pola terang-gelap tetap terbentuk walau elektron ditembakkan satu per satu; gelombang probabilitas tiap partikel tunggal melewati kedua celah sekaligus dan berinterferensi dengan dirinya sendiri."
+      },
+      {
+        title: "Modul 5: Prinsip Ketidakpastian Heisenberg (Difraksi Celah Tunggal)",
+        subtitle: "Mempersempit lebar celah (Δy = a) melebarkan sebaran momentum transversal (Δp_y) di layar",
+        graphTitle: "Batas Kuantum Δx · Δp_x ≥ ħ / 2",
+        graphBadge: "Diizinkan vs Mustahil",
+        formulaPill: "Δx · Δp_x ≥ ħ / 2  |  Δy · Δp_y ≥ ħ / 2",
+        historyImplicationText: "Pada 1927, Werner Heisenberg merumuskan Prinsip Ketidakpastian yang menegaskan batas fundamental ketelitian pengukuran pasangan besaran komplementer posisi dan momentum. Secara fisis dan optis kuantum, mempersempit celah posisi berkas (Δy = a) otomatis memperlebar sudut difraksi sehingga sebaran momentum transversal Δp_y membesar.",
+        historyRef: "Tokoh: Werner Heisenberg (1927), Niels Bohr (1927)",
+        mythText: "Prinsip ketidakpastian Heisenberg hanyalah kelemahan teknologi alat ukur saat mengamati partikel kecil.",
+        factText: "Relasi Δx · Δp_x ≥ ħ/2 merupakan hukum intrinsik alam semesta akibat sifat gelombang materi; tidak ada instrumen sesempurna apa pun yang dapat melampaui batas ini."
+      }
+    ];
+
+    let activeTab = 0;
+    let animTime = 0;
+    let lastTimestamp = 0;
+
+    // State Modul 1: Radiasi Benda Hitam
+    const stateBB = {
+      T: 4000,
+      showRJ: true,
+      quanta: []
+    };
+
+    // State Modul 2: Efek Fotolistrik
+    const statePE = {
+      phi: 2.46,
+      metalName: "Natrium (Na)",
+      freq14: 8.5,
+      intensity: 70,
+      voltage: 1.0,
+      graphMode: "kmax", // "kmax" | "iv"
+      photons: [],
+      electrons: [],
+      spawnTimer: 0
+    };
+
+    // State Modul 3: Hamburan Compton
+    const stateComp = {
+      thetaDeg: 60,
+      lambda0: 0.071,
+      pulseProgress: 0
+    };
+
+    // State Modul 4: Dualitas & Celah Ganda
+    const stateDS = {
+      viewMode: "slit", // "slit" | "packet"
+      momentumSlider: 55,
+      slitDistFactor: 1.00,
+      streamOn: true,
+      detectorOn: false,
+      hits: [],
+      histogram: new Array(68).fill(0),
+      flyingParticles: [],
+      spawnAccum: 0
+    };
+
+    // State Modul 5: Prinsip Ketidakpastian Heisenberg
+    const stateHeis = {
+      slitWidth: 1.00,   // Δy dalam satuan a_0
+      lambdaNm: 500
+    };
+
+    // ============================================================================
+    // INISIALISASI DUA KANVAS COMPACT HIGH-DPI (~255px & ~224px)
+    // ============================================================================
+    const simCanvas = document.getElementById("simCanvas");
+    const simCtx = simCanvas.getContext("2d");
+    const simContainer = document.getElementById("simCanvasContainer");
+
+    const graphCanvas = document.getElementById("graphCanvas");
+    const graphCtx = graphCanvas.getContext("2d");
+    const graphContainer = document.getElementById("graphCanvasContainer");
+
+    let simW = 540, simH = 255;
+    let grW = 380, grH = 224;
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+      const sRect = simContainer.getBoundingClientRect();
+      simW = Math.max(260, sRect.width);
+      simH = Math.max(220, sRect.height);
+      simCanvas.width = Math.floor(simW * dpr);
+      simCanvas.height = Math.floor(simH * dpr);
+      simCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const gRect = graphContainer.getBoundingClientRect();
+      grW = Math.max(220, gRect.width);
+      grH = Math.max(190, gRect.height);
+      graphCanvas.width = Math.floor(grW * dpr);
+      graphCanvas.height = Math.floor(grH * dpr);
+      graphCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const ro = new ResizeObserver(() => resizeCanvases());
+    ro.observe(simContainer);
+    ro.observe(graphContainer);
+    window.addEventListener("resize", resizeCanvases);
+
+    // Navigasi Tab
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.getAttribute("data-tab"), 10);
+        switchTab(idx);
+      });
+    });
+
+    function switchTab(idx) {
+      activeTab = idx;
+      document.querySelectorAll(".tab-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === idx);
+      });
+      document.querySelectorAll(".control-panel").forEach((p, i) => {
+        p.classList.toggle("hidden", i !== idx);
+      });
+
+      const mod = MODULE_DATA[idx];
+      document.getElementById("moduleTitle").textContent = mod.title;
+      document.getElementById("moduleSubtitle").textContent = mod.subtitle;
+
+      const graphBadgeEl = document.getElementById("graphBadge");
+      const peSelectorEl = document.getElementById("peGraphSelector");
+      if (idx === 1) {
+        graphBadgeEl.classList.add("hidden");
+        peSelectorEl.classList.remove("hidden");
+        document.getElementById("graphTitle").textContent =
+          statePE.graphMode === "iv"
+            ? "Karakteristik Arus I vs Tegangan ΔV"
+            : "Linearitas K_max (eV) vs Frekuensi f";
+      } else {
+        peSelectorEl.classList.add("hidden");
+        graphBadgeEl.classList.remove("hidden");
+        document.getElementById("graphTitle").textContent = mod.graphTitle;
+        graphBadgeEl.textContent = mod.graphBadge;
+      }
+
+      // Update 2 Kotak Horizontal di Baris Bawah
+      document.getElementById("cardFormulaPill").textContent = mod.formulaPill;
+      document.getElementById("cardHistoryImplicationText").textContent = mod.historyImplicationText;
+      document.getElementById("cardHistoryRef").textContent = mod.historyRef;
+      document.getElementById("cardMythText").textContent = mod.mythText;
+      document.getElementById("cardFactText").textContent = mod.factText;
+
+      updatePhysicsInsight();
+    }
+
+    // ============================================================================
+    // FUNGSI BANTU WARNA & FORMAT ANGKA INDONESIA
+    // ============================================================================
+    function formatID(num, digits = 2) {
+      return num.toFixed(digits).replace(".", ",");
+    }
+
+    // Peta spektrum fisis tunggal berbasis frekuensi f (satuan 10^14 Hz)
+    // Digunakan bersamaan untuk gradasi slider, badge indikator, dan berkas cahaya/foton Modul 2
+    const PE_FREQ_MIN = 1.0;
+    const PE_FREQ_MAX = 20.0;
+    const PE_SPECTRUM_STOPS = [
+      { f: 1.0,  r: 127, g: 29,  b: 29  }, // IR jauh (#7f1d1d)
+      { f: 4.0,  r: 220, g: 38,  b: 38  }, // Batas IR / Merah (#dc2626, ~750 nm)
+      { f: 4.8,  r: 249, g: 115, b: 22  }, // Jingga (#f97316, ~625 nm)
+      { f: 5.15, r: 234, g: 179, b: 8   }, // Kuning (#eab308, ~582 nm)
+      { f: 5.65, r: 16,  g: 185, b: 129 }, // Hijau (#10b981, ~531 nm)
+      { f: 6.1,  r: 6,   g: 182, b: 212 }, // Sian (#06b6d4, ~492 nm)
+      { f: 6.65, r: 59,  g: 130, b: 246 }, // Biru (#3b82f6, ~451 nm)
+      { f: 7.5,  r: 139, g: 92,  b: 246 }, // Ungu/Violet (#8b5cf6, ~400 nm, batas UV)
+      { f: 12.0, r: 168, g: 85,  b: 247 }, // UV dekat (#a855f7)
+      { f: 20.0, r: 192, g: 132, b: 252 }  // UV jauh (#c084fc)
+    ];
+
+    function getSpectrumColor(f14, alpha = 1) {
+      const clamped = Math.max(PE_FREQ_MIN, Math.min(PE_FREQ_MAX, f14));
+      for (let i = 0; i < PE_SPECTRUM_STOPS.length - 1; i++) {
+        const s0 = PE_SPECTRUM_STOPS[i];
+        const s1 = PE_SPECTRUM_STOPS[i + 1];
+        if (clamped >= s0.f && clamped <= s1.f) {
+          const t = (clamped - s0.f) / (s1.f - s0.f);
+          const r = Math.round(s0.r + (s1.r - s0.r) * t);
+          const g = Math.round(s0.g + (s1.g - s0.g) * t);
+          const b = Math.round(s0.b + (s1.b - s0.b) * t);
+          return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
+      }
+      const last = PE_SPECTRUM_STOPS[PE_SPECTRUM_STOPS.length - 1];
+      return `rgba(${last.r}, ${last.g}, ${last.b}, ${alpha})`;
+    }
+
+    function getSpectrumRegion(f14) {
+      if (f14 < 4.0) return { label: "IR", textClass: "text-rose-300" };
+      if (f14 <= 7.5) return { label: "Tampak", textClass: "text-emerald-300" };
+      return { label: "UV", textClass: "text-purple-300" };
+    }
+
+    function initPESpectrumBar() {
+      const bar = document.getElementById("peFreqSpectrumBar");
+      if (!bar) return;
+      const cssStops = PE_SPECTRUM_STOPS.map((s) => {
+        const pct = ((s.f - PE_FREQ_MIN) / (PE_FREQ_MAX - PE_FREQ_MIN)) * 100;
+        return `rgb(${s.r}, ${s.g}, ${s.b}) ${pct.toFixed(2)}%`;
+      });
+      bar.style.background = `linear-gradient(90deg, ${cssStops.join(", ")})`;
+    }
+
+    function wavelengthToRGB(nm, alpha = 1) {
+      let r = 0, g = 0, b = 0;
+      if (nm < 380) {
+        const t = Math.max(0, Math.min(1, (nm - 150) / 230));
+        r = 148 + 42 * t;
+        g = 68 + 32 * t;
+        b = 255;
+      } else if (nm < 440) {
+        r = (-(nm - 440) / 60) * 255;
+        g = 0;
+        b = 255;
+      } else if (nm < 490) {
+        r = 0;
+        g = ((nm - 440) / 50) * 255;
+        b = 255;
+      } else if (nm < 510) {
+        r = 0;
+        g = 255;
+        b = (-(nm - 510) / 20) * 255;
+      } else if (nm < 580) {
+        r = ((nm - 510) / 70) * 255;
+        g = 255;
+        b = 0;
+      } else if (nm < 645) {
+        r = 255;
+        g = (-(nm - 645) / 65) * 255;
+        b = 0;
+      } else if (nm <= 700) {
+        r = 255;
+        g = 0;
+        b = 0;
+      } else {
+        const fade = Math.max(0.45, 1 - (nm - 700) / 150);
+        r = 225 * fade;
+        g = 35 * fade;
+        b = 35 * fade;
+      }
+      return `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, ${alpha})`;
+    }
+
+    function blackbodyTempToRGB(T) {
+      const temp = Math.max(1000, Math.min(10000, T)) / 100;
+      let r, g, b;
+      if (temp <= 66) {
+        r = 255;
+        g = 99.4708025861 * Math.log(temp) - 161.1195681661;
+        b = temp <= 19 ? 0 : 138.5177312231 * Math.log(temp - 10) - 305.0447927307;
+      } else {
+        r = 329.698727446 * Math.pow(temp - 60, -0.1332047592);
+        g = 288.1221695283 * Math.pow(temp - 60, -0.0755148492);
+        b = 255;
+      }
+      const dim = T < 1800 ? 0.38 + 0.62 * ((T - 1000) / 800) : 1;
+      r = Math.max(0, Math.min(255, r * dim));
+      g = Math.max(0, Math.min(255, g * dim));
+      b = Math.max(0, Math.min(255, b * dim));
+      return { r: Math.round(r), g: Math.round(g), b: Math.round(b), css: `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})` };
+    }
+
+    // ============================================================================
+    // UPDATE STATE & KONTROL 5 MODUL
+    // ============================================================================
+    // --- Modul 1 ---
+    const bbTempSlider = document.getElementById("bbTempSlider");
+    const bbRjToggle = document.getElementById("bbRjToggle");
+
+    function setBBTemp(val) {
+      bbTempSlider.value = val;
+      updateBBState();
+    }
+
+    function updateBBState() {
+      const T = parseFloat(bbTempSlider.value);
+      stateBB.T = T;
+      stateBB.showRJ = bbRjToggle.checked;
+
+      const lambdaMax_um = (PHYS.wienB / T) * 1e6;
+      const totalIntensity = (PHYS.sigma * Math.pow(T, 4)) / 1e6;
+
+      document.getElementById("bbTempVal").textContent = `${T} K`;
+      document.getElementById("bbLambdaMax").textContent = `${formatID(lambdaMax_um, 3)} μm`;
+      document.getElementById("bbIntensityAbs").textContent = `${formatID(totalIntensity, 2)} MW/m²`;
+      if (activeTab === 0) updatePhysicsInsight();
+    }
+    bbTempSlider.addEventListener("input", updateBBState);
+    bbRjToggle.addEventListener("change", updateBBState);
+
+    for (let i = 0; i < 22; i++) {
+      stateBB.quanta.push({
+        vx: (Math.random() - 0.5) * 2.1,
+        vy: (Math.random() - 0.5) * 2.1,
+        x: (Math.random() - 0.5) * 0.65,
+        y: (Math.random() - 0.5) * 0.65
+      });
+    }
+
+    // --- Modul 2 ---
+    const peMetalSelect = document.getElementById("peMetalSelect");
+    const peFreqSlider = document.getElementById("peFreqSlider");
+    const peIntensitySlider = document.getElementById("peIntensitySlider");
+    const peVoltageSlider = document.getElementById("peVoltageSlider");
+
+    function setPEGraphMode(mode) {
+      statePE.graphMode = mode;
+      const btnKmax = document.getElementById("peBtnGraphKmax");
+      const btnIV = document.getElementById("peBtnGraphIV");
+      if (mode === "iv") {
+        btnIV.className = "px-1.5 py-0.5 rounded text-[9px] font-mono-tech font-semibold bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 transition";
+        btnKmax.className = "px-1.5 py-0.5 rounded text-[9px] font-mono-tech font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition";
+        if (activeTab === 1) {
+          document.getElementById("graphTitle").textContent = "Karakteristik Arus I vs Tegangan ΔV";
+        }
+      } else {
+        btnKmax.className = "px-1.5 py-0.5 rounded text-[9px] font-mono-tech font-semibold bg-sky-500/25 text-sky-200 border border-sky-400/50 transition";
+        btnIV.className = "px-1.5 py-0.5 rounded text-[9px] font-mono-tech font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition";
+        if (activeTab === 1) {
+          document.getElementById("graphTitle").textContent = "Linearitas K_max (eV) vs Frekuensi f";
+        }
+      }
+    }
+
+    function updatePEState() {
+      const opt = peMetalSelect.options[peMetalSelect.selectedIndex];
+      statePE.phi = parseFloat(opt.value);
+      statePE.metalName = opt.getAttribute("data-name");
+      statePE.freq14 = parseFloat(peFreqSlider.value);
+      statePE.intensity = parseFloat(peIntensitySlider.value);
+      statePE.voltage = parseFloat(peVoltageSlider.value);
+
+      const f_Hz = statePE.freq14 * 1e14;
+      const E_photon = PHYS.h_eVs * f_Hz;
+      const K_max = Math.max(0, E_photon - statePE.phi);
+      const fc_14 = (statePE.phi / PHYS.h_eVs) / 1e14;
+
+      const specColor = getSpectrumColor(statePE.freq14, 1);
+      const regionInfo = getSpectrumRegion(statePE.freq14);
+
+      document.getElementById("peFreqVal").textContent = `${formatID(statePE.freq14, 2)}×10¹⁴ Hz`;
+      document.getElementById("peFreqDot").style.backgroundColor = specColor;
+      const regionEl = document.getElementById("peFreqRegion");
+      regionEl.textContent = regionInfo.label;
+      regionEl.className = regionInfo.textClass;
+
+      document.getElementById("peIntensityVal").textContent = `${statePE.intensity}%`;
+      document.getElementById("peVoltageVal").textContent = `${statePE.voltage > 0 ? "+" : ""}${formatID(statePE.voltage, 2)} V`;
+
+      document.getElementById("pePhotonE").textContent = `${formatID(E_photon, 2)} eV`;
+      document.getElementById("peKmax").textContent = `${formatID(K_max, 2)} eV`;
+      document.getElementById("peF0").textContent = `${formatID(fc_14, 2)}×10¹⁴`;
+      document.getElementById("peVstop").textContent = `${formatID(K_max, 2)} V`;
+      if (activeTab === 1) updatePhysicsInsight();
+    }
+    peMetalSelect.addEventListener("change", updatePEState);
+    peFreqSlider.addEventListener("input", updatePEState);
+    peIntensitySlider.addEventListener("input", updatePEState);
+    peVoltageSlider.addEventListener("input", updatePEState);
+
+    // --- Modul 3 ---
+    const compAngleSlider = document.getElementById("compAngleSlider");
+    const compLambda0Slider = document.getElementById("compLambda0Slider");
+
+    function updateCompState() {
+      stateComp.thetaDeg = parseFloat(compAngleSlider.value);
+      stateComp.lambda0 = parseFloat(compLambda0Slider.value);
+
+      const thetaRad = (stateComp.thetaDeg * Math.PI) / 180;
+      const deltaL = PHYS.lambdaC_nm * (1 - Math.cos(thetaRad));
+      const lambdaPrime = stateComp.lambda0 + deltaL;
+      const E0_keV = 1.24 / stateComp.lambda0;
+      const Eprime_keV = 1.24 / lambdaPrime;
+      const Ke_keV = Math.max(0, E0_keV - Eprime_keV);
+
+      let phiDeg = 90;
+      if (stateComp.thetaDeg > 0) {
+        const num = stateComp.lambda0 * Math.sin(thetaRad);
+        const den = lambdaPrime - stateComp.lambda0 * Math.cos(thetaRad);
+        phiDeg = (Math.atan2(num, den) * 180) / Math.PI;
+      }
+
+      document.getElementById("compAngleVal").textContent = `${stateComp.thetaDeg}°`;
+      document.getElementById("compLambda0Val").textContent = `${formatID(stateComp.lambda0, 3)} nm`;
+      document.getElementById("compDeltaL").textContent = `${formatID(deltaL, 5)} nm`;
+      document.getElementById("compLambdaPrime").textContent = `${formatID(lambdaPrime, 5)} nm`;
+      document.getElementById("compKe").textContent = `${formatID(Ke_keV, 3)} keV`;
+      document.getElementById("compPhi").textContent = `${formatID(phiDeg, 1)}°`;
+      if (activeTab === 2) updatePhysicsInsight();
+    }
+    compAngleSlider.addEventListener("input", updateCompState);
+    compLambda0Slider.addEventListener("input", updateCompState);
+
+    // --- Modul 4 ---
+    const dsMomentumSlider = document.getElementById("dsMomentumSlider");
+    const dsSlitDistSlider = document.getElementById("dsSlitDistSlider");
+    const dsDetectorToggle = document.getElementById("dsDetectorToggle");
+
+    function setDSViewMode(mode) {
+      stateDS.viewMode = mode;
+      const bSlit = document.getElementById("dsModeSlitBtn");
+      const bPack = document.getElementById("dsModePacketBtn");
+      if (mode === "slit") {
+        bSlit.className = "px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 transition";
+        bPack.className = "px-1.5 py-0.5 rounded text-[9.5px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition";
+      } else {
+        bPack.className = "px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-sky-500/25 text-sky-200 border border-sky-400/50 transition";
+        bSlit.className = "px-1.5 py-0.5 rounded text-[9.5px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition";
+      }
+      if (activeTab === 3) updatePhysicsInsight();
+    }
+
+    function toggleDSStream() {
+      stateDS.streamOn = !stateDS.streamOn;
+      const btn = document.getElementById("dsStreamBtn");
+      if (stateDS.streamOn) {
+        btn.textContent = "Aliran: ON";
+        btn.className = "py-1 px-1.5 rounded bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/50 text-[10px] font-semibold text-white transition";
+      } else {
+        btn.textContent = "Aliran: OFF";
+        btn.className = "py-1 px-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-semibold text-slate-300 transition";
+      }
+    }
+
+    function resetDSScreen() {
+      stateDS.hits = [];
+      stateDS.histogram.fill(0);
+      stateDS.flyingParticles = [];
+      document.getElementById("dsCountBadge").textContent = "0";
+    }
+
+    function sampleDSLandingY() {
+      const momFactor = stateDS.momentumSlider / 55;
+      const fringeFreq = 10.5 * momFactor * stateDS.slitDistFactor;
+
+      if (stateDS.detectorOn) {
+        const slitCenter = Math.random() < 0.5 ? -0.18 * stateDS.slitDistFactor : 0.18 * stateDS.slitDistFactor;
+        const u1 = Math.max(1e-6, Math.random());
+        const u2 = Math.random();
+        const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+        return Math.max(-0.95, Math.min(0.95, slitCenter + z * 0.16));
+      } else {
+        while (true) {
+          const y = (Math.random() * 2 - 1) * 0.95;
+          const beta = y * fringeFreq * 0.20;
+          const envelope = Math.abs(beta) < 1e-4 ? 1 : Math.pow(Math.sin(beta) / beta, 2);
+          const interference = Math.pow(Math.cos(y * fringeFreq), 2);
+          if (Math.random() < envelope * interference) return y;
+        }
+      }
+    }
+
+    function spawnDSParticle() {
+      const targetY = sampleDSLandingY();
+      const chosenSlit = Math.random() < 0.5 ? -1 : 1;
+      stateDS.flyingParticles.push({
+        progress: 0,
+        slit: chosenSlit,
+        targetY: targetY,
+        jitterX: (Math.random() - 0.5) * 0.82
+      });
+    }
+
+    function fireSingleDSParticle() {
+      spawnDSParticle();
+    }
+
+    function updateDSState() {
+      stateDS.momentumSlider = parseFloat(dsMomentumSlider.value);
+      stateDS.slitDistFactor = parseFloat(dsSlitDistSlider.value);
+      stateDS.detectorOn = dsDetectorToggle.checked;
+
+      const pVal = (stateDS.momentumSlider / 55) * 9.11e-24;
+      document.getElementById("dsMomentumVal").textContent = `${formatID(pVal * 1e24, 2)}×10⁻²⁴ N·s`;
+      document.getElementById("dsSlitDistVal").textContent = `${formatID(stateDS.slitDistFactor, 2)} d₀`;
+      if (activeTab === 3) updatePhysicsInsight();
+    }
+    dsMomentumSlider.addEventListener("input", () => {
+      updateDSState();
+      resetDSScreen();
+    });
+    dsSlitDistSlider.addEventListener("input", () => {
+      updateDSState();
+      resetDSScreen();
+    });
+    dsDetectorToggle.addEventListener("change", () => {
+      updateDSState();
+      resetDSScreen();
+    });
+
+    // --- Modul 5: Difraksi Celah Tunggal & Prinsip Ketidakpastian Heisenberg ---
+    const heisSlitSlider = document.getElementById("heisSlitSlider");
+    const heisLambdaSlider = document.getElementById("heisLambdaSlider");
+
+    function updateHeisState() {
+      stateHeis.slitWidth = parseFloat(heisSlitSlider.value);
+      stateHeis.lambdaNm = parseFloat(heisLambdaSlider.value);
+
+      const dy = stateHeis.slitWidth;
+      const dpy = 0.5 / dy;
+      const prod = dy * dpy;
+
+      document.getElementById("heisSlitVal").textContent = `${formatID(dy, 2)} a₀`;
+      document.getElementById("heisLambdaVal").textContent = `${stateHeis.lambdaNm} nm`;
+      document.getElementById("heisDyVal").textContent = `${formatID(dy, 2)} a₀`;
+      document.getElementById("heisDpyVal").textContent = `${formatID(dpy, 2)} ħ/a₀`;
+      document.getElementById("heisProdVal").textContent = `${formatID(prod, 2)} ħ`;
+      if (activeTab === 4) updatePhysicsInsight();
+    }
+    heisSlitSlider.addEventListener("input", updateHeisState);
+    heisLambdaSlider.addEventListener("input", updateHeisState);
+
+    // ============================================================================
+    // NARASI OBSERVASI SINGKAT DI BAWAH KANVAS SIMULASI
+    // ============================================================================
+    function updatePhysicsInsight() {
+      const el = document.getElementById("physicsInsightText");
+      if (activeTab === 0) {
+        const lMaxUm = (PHYS.wienB / stateBB.T) * 1e6;
+        el.innerHTML = `Pada <strong>T = ${stateBB.T} K</strong>, puncak radiasi berada pada <strong>λ<sub>maks</sub> = ${formatID(lMaxUm, 3)} μm</strong> (Hukum Wien) sementara kuantisasi Eₙ = nhf mencegah bencana ultraviolet.`;
+      } else if (activeTab === 1) {
+        const E = PHYS.h_eVs * statePE.freq14 * 1e14;
+        const Kmax = Math.max(0, E - statePE.phi);
+        const fc_14 = (statePE.phi / PHYS.h_eVs) / 1e14;
+        if (E <= statePE.phi) {
+          el.innerHTML = `Sinar dari kanan (<strong>hf = ${formatID(E, 2)} eV</strong>) melintas bebas ke Katoda ${statePE.metalName} di kiri. Karena <strong>f &lt; f<sub>c</sub> (${formatID(fc_14, 2)}×10¹⁴ Hz)</strong>, tidak ada fotoelektron terlepas.`;
+        } else if (statePE.voltage <= -Kmax) {
+          el.innerHTML = `Fotoelektron terpancar dari Katoda kiri (<strong>K<sub>max</sub> = ${formatID(Kmax, 2)} eV</strong>), namun tegangan penghambat <strong>V<sub>AC</sub> = ${formatID(statePE.voltage, 2)} V</strong> membalikkan elektron sebelum mencapai Anoda kanan.`;
+        } else {
+          el.innerHTML = `Foton dari kanan (<strong>hf = ${formatID(E, 2)} eV</strong>) menumbuk Katoda kiri tanpa menyentuh Anoda kanan, melepaskan fotoelektron berenergi <strong>K<sub>max</sub> = ${formatID(Kmax, 2)} eV</strong> menuju Anoda kanan.`;
+        }
+      } else if (activeTab === 2) {
+        const thetaRad = (stateComp.thetaDeg * Math.PI) / 180;
+        const dL = PHYS.lambdaC_nm * (1 - Math.cos(thetaRad));
+        el.innerHTML = `Foton sinar-X (λ₀ = ${formatID(stateComp.lambda0, 3)} nm) menumbuk elektron bebas dan terhambur pada <strong>θ = ${stateComp.thetaDeg}°</strong> dengan pergeseran <strong>Δλ = ${formatID(dL, 5)} nm</strong> (vektor <strong>p = p' + p<sub>e</sub></strong>).`;
+      } else if (activeTab === 3) {
+        if (stateDS.viewMode === "packet") {
+          el.innerHTML = `Superposisi gelombang materi membentuk <strong>paket gelombang terlokalisasi</strong> yang merambat dengan kecepatan grup <strong>v<sub>g</sub> = dω/dk = p/m</strong>.`;
+        } else {
+          el.innerHTML = stateDS.detectorOn
+            ? `<strong>Detektor celah AKTIF:</strong> Informasi lintasan meruntuhkan gelombang probabilitas menjadi dua pita distribusi klasik.`
+            : `Elektron/foton tunggal melewati kedua celah sebagai gelombang probabilitas dan terakumulasi membentuk frinji interferensi (<strong>d sin θ = mλ</strong>).`;
+        }
+      } else if (activeTab === 4) {
+        const dy = stateHeis.slitWidth;
+        const dpy = 0.5 / dy;
+        el.innerHTML = `Mempersempit celah tunggal menjadi <strong>Δy = ${formatID(dy, 2)} a₀</strong> otomatis memperlebar sebaran momentum transversal di layar menjadi <strong>Δp<sub>y</sub> = ${formatID(dpy, 2)} ħ/a₀</strong> (<strong>Δy · Δp<sub>y</sub> ≥ ħ/2</strong>).`;
+      }
+    }
+
+    // ============================================================================
+    // RENDERER MODUL 1: RADIASI BENDA HITAM (DIKALIBRASI UNTUK simH ~ 255px)
+    // ============================================================================
+    function renderMod1Sim(dt) {
+      const T = stateBB.T;
+      const bbColor = blackbodyTempToRGB(T);
+
+      const cavX = simW * 0.28;
+      const cavY = simH * 0.52;
+      const outerR = Math.min(simW * 0.19, simH * 0.34, 78);
+      const innerR = outerR * 0.72;
+      const holeAngle = 0.30;
+
+      // Pancaran cahaya dari lubang rongga
+      const holeX = cavX + Math.cos(holeAngle) * outerR;
+      const holeY = cavY + Math.sin(holeAngle) * outerR;
+      const beamGrad = simCtx.createRadialGradient(holeX, holeY, 2, holeX + 42, holeY + 14, 82);
+      beamGrad.addColorStop(0, `rgba(${bbColor.r}, ${bbColor.g}, ${bbColor.b}, 0.95)`);
+      beamGrad.addColorStop(0.5, `rgba(${bbColor.r}, ${bbColor.g}, ${bbColor.b}, 0.35)`);
+      beamGrad.addColorStop(1, "rgba(0,0,0,0)");
+      simCtx.fillStyle = beamGrad;
+      simCtx.beginPath();
+      simCtx.moveTo(holeX, holeY);
+      simCtx.arc(holeX, holeY, 82, holeAngle - 0.30, holeAngle + 0.30);
+      simCtx.closePath();
+      simCtx.fill();
+
+      // Dinding rongga
+      simCtx.beginPath();
+      simCtx.arc(cavX, cavY, (outerR + innerR) / 2, holeAngle + 0.15, holeAngle + Math.PI * 2 - 0.15);
+      simCtx.strokeStyle = "#475569";
+      simCtx.lineWidth = outerR - innerR;
+      simCtx.stroke();
+
+      // Pijar bagian dalam rongga
+      const innerGrad = simCtx.createRadialGradient(cavX, cavY, 3, cavX, cavY, innerR);
+      innerGrad.addColorStop(0, `rgba(${bbColor.r}, ${bbColor.g}, ${bbColor.b}, 0.85)`);
+      innerGrad.addColorStop(1, `rgba(${bbColor.r}, ${bbColor.g}, ${bbColor.b}, 0.36)`);
+      simCtx.fillStyle = innerGrad;
+      simCtx.beginPath();
+      simCtx.arc(cavX, cavY, innerR, 0, Math.PI * 2);
+      simCtx.fill();
+
+      // Gelombang berdiri di dalam rongga
+      const waveFreq = 2 + Math.floor((T - 1000) / 1400);
+      simCtx.strokeStyle = "rgba(255, 255, 255, 0.38)";
+      simCtx.lineWidth = 1.3;
+      simCtx.beginPath();
+      for (let x = -innerR * 0.82; x <= innerR * 0.82; x += 2.5) {
+        const env = Math.cos((x / (innerR * 0.82)) * (Math.PI / 2));
+        const y = Math.sin((x / innerR) * Math.PI * waveFreq) * Math.cos(animTime * 5) * 11 * env;
+        if (x === -innerR * 0.82) simCtx.moveTo(cavX + x, cavY + y);
+        else simCtx.lineTo(cavX + x, cavY + y);
+      }
+      simCtx.stroke();
+
+      // Kuanta foton terperangkap
+      const speedScale = 0.45 + (T / 6500) * 1.4;
+      stateBB.quanta.forEach((q) => {
+        q.x += q.vx * dt * speedScale;
+        q.y += q.vy * dt * speedScale;
+        const dist = Math.hypot(q.x, q.y);
+        if (dist > 0.76) {
+          const nx = q.x / dist;
+          const ny = q.y / dist;
+          const dot = q.vx * nx + q.vy * ny;
+          q.vx -= 2 * dot * nx;
+          q.vy -= 2 * dot * ny;
+          q.x = nx * 0.75;
+          q.y = ny * 0.75;
+        }
+        simCtx.fillStyle = "#ffffff";
+        simCtx.beginPath();
+        simCtx.arc(cavX + q.x * innerR, cavY + q.y * innerR, 1.9, 0, Math.PI * 2);
+        simCtx.fill();
+      });
+
+      simCtx.fillStyle = "#e2e8f0";
+      simCtx.font = "600 10.5px Inter, sans-serif";
+      simCtx.textAlign = "center";
+      simCtx.fillText("Rongga Benda Hitam", cavX, cavY - outerR - 11);
+      simCtx.font = "10px 'JetBrains Mono', monospace";
+      simCtx.fillStyle = "#94a3b8";
+      simCtx.fillText(`T = ${T} K`, cavX, cavY + outerR + 14);
+
+      // Diagram Tingkat Energi Osilator Planck di sisi kanan
+      const lvlLeft = simW * 0.60;
+      const lvlRight = simW - 28;
+      const lvlTop = 36;
+      const lvlBottom = simH - 22;
+
+      simCtx.fillStyle = "#38bdf8";
+      simCtx.font = "600 10.5px Inter, sans-serif";
+      simCtx.textAlign = "center";
+      simCtx.fillText("Osilator Planck (Eₙ = nhf)", (lvlLeft + lvlRight) / 2, 18);
+
+      for (let n = 0; n <= 4; n++) {
+        const y = lvlBottom - (n / 4) * (lvlBottom - lvlTop);
+        simCtx.strokeStyle = n === 0 ? "#64748b" : "#38bdf8";
+        simCtx.lineWidth = 1.5;
+        simCtx.beginPath();
+        simCtx.moveTo(lvlLeft, y);
+        simCtx.lineTo(lvlRight, y);
+        simCtx.stroke();
+
+        simCtx.fillStyle = "#cbd5e1";
+        simCtx.font = "9.5px 'JetBrains Mono', monospace";
+        simCtx.textAlign = "right";
+        simCtx.fillText(n === 0 ? "0" : `${n}hf`, lvlLeft - 5, y + 3);
+        simCtx.textAlign = "left";
+        simCtx.fillText(`n=${n}`, lvlRight + 4, y + 3);
+      }
+
+      const animStep = Math.floor(animTime * 1.4) % 4;
+      const yHigh = lvlBottom - ((animStep + 1) / 4) * (lvlBottom - lvlTop);
+      const yLow = lvlBottom - (animStep / 4) * (lvlBottom - lvlTop);
+      const midX = (lvlLeft + lvlRight) / 2;
+      simCtx.strokeStyle = "#fbbf24";
+      simCtx.lineWidth = 2;
+      simCtx.beginPath();
+      simCtx.moveTo(midX, yHigh + 2);
+      simCtx.lineTo(midX, yLow - 2);
+      simCtx.stroke();
+      simCtx.fillStyle = "#fbbf24";
+      simCtx.beginPath();
+      simCtx.moveTo(midX, yLow - 1);
+      simCtx.lineTo(midX - 4, yLow - 7);
+      simCtx.lineTo(midX + 4, yLow - 7);
+      simCtx.closePath();
+      simCtx.fill();
+      simCtx.font = "600 9.5px Inter, sans-serif";
+      simCtx.textAlign = "left";
+      simCtx.fillText("ΔE = hf", midX + 6, (yHigh + yLow) / 2 + 3);
+    }
+
+    function renderMod1Graph() {
+      const T = stateBB.T;
+      const bbColor = blackbodyTempToRGB(T);
+      const gLeft = 32, gRight = grW - 12, gTop = 14, gBottom = grH - 22;
+      const gW = gRight - gLeft, gH = gBottom - gTop;
+
+      graphCtx.fillStyle = "rgba(15, 23, 42, 0.72)";
+      graphCtx.fillRect(gLeft, gTop, gW, gH);
+
+      const maxLambdaUm = 3.5;
+      const visStart = gLeft + (0.4 / maxLambdaUm) * gW;
+      const visEnd = gLeft + (0.7 / maxLambdaUm) * gW;
+      const visGrad = graphCtx.createLinearGradient(visStart, 0, visEnd, 0);
+      visGrad.addColorStop(0, "rgba(139, 92, 246, 0.36)");
+      visGrad.addColorStop(0.3, "rgba(59, 130, 246, 0.36)");
+      visGrad.addColorStop(0.55, "rgba(16, 185, 129, 0.36)");
+      visGrad.addColorStop(0.8, "rgba(234, 179, 8, 0.36)");
+      visGrad.addColorStop(1, "rgba(239, 68, 68, 0.36)");
+      graphCtx.fillStyle = visGrad;
+      graphCtx.fillRect(visStart, gTop, visEnd - visStart, gH);
+
+      graphCtx.strokeStyle = "#475569";
+      graphCtx.lineWidth = 1.1;
+      graphCtx.beginPath();
+      graphCtx.moveTo(gLeft, gTop);
+      graphCtx.lineTo(gLeft, gBottom);
+      graphCtx.lineTo(gRight, gBottom);
+      graphCtx.stroke();
+
+      graphCtx.fillStyle = "#94a3b8";
+      graphCtx.font = "9px 'JetBrains Mono', monospace";
+      graphCtx.textAlign = "center";
+      for (let l = 0; l <= 3.5; l += 0.5) {
+        const gx = gLeft + (l / maxLambdaUm) * gW;
+        graphCtx.fillText(formatID(l, 1), gx, gBottom + 11);
+      }
+      graphCtx.fillStyle = "#cbd5e1";
+      graphCtx.font = "600 9.5px Inter, sans-serif";
+      graphCtx.fillText("Panjang Gelombang λ (μm)", (gLeft + gRight) / 2, grH - 3);
+
+      function planckI(lambdaUm, temp) {
+        if (lambdaUm <= 0.01) return 0;
+        const lam = lambdaUm * 1e-6;
+        const c1 = 2 * Math.PI * PHYS.h * PHYS.c * PHYS.c;
+        const c2 = (PHYS.h * PHYS.c) / (lam * PHYS.kB * temp);
+        return c2 > 100 ? 0 : c1 / (Math.pow(lam, 5) * (Math.exp(c2) - 1));
+      }
+
+      function rjI(lambdaUm, temp) {
+        if (lambdaUm <= 0.01) return 1e30;
+        const lam = lambdaUm * 1e-6;
+        return (2 * Math.PI * PHYS.c * PHYS.kB * temp) / Math.pow(lam, 4);
+      }
+
+      const peakLambdaUm = (PHYS.wienB / T) * 1e6;
+      const peakI = planckI(peakLambdaUm, T);
+      const refPeak5500 = planckI((PHYS.wienB / 5500) * 1e6, 5500);
+      const scaleMax = Math.max(peakI * 1.18, refPeak5500 * 0.08);
+
+      if (stateBB.showRJ) {
+        graphCtx.save();
+        graphCtx.beginPath();
+        graphCtx.rect(gLeft, gTop, gW, gH);
+        graphCtx.clip();
+        graphCtx.strokeStyle = "#f43f5e";
+        graphCtx.lineWidth = 1.8;
+        graphCtx.setLineDash([4, 3]);
+        graphCtx.beginPath();
+        for (let px = 2; px <= gW; px += 2) {
+          const lamUm = (px / gW) * maxLambdaUm;
+          const py = gBottom - (rjI(lamUm, T) / scaleMax) * gH;
+          if (px === 2) graphCtx.moveTo(gLeft + px, Math.max(gTop - 20, py));
+          else graphCtx.lineTo(gLeft + px, Math.max(gTop - 20, py));
+        }
+        graphCtx.stroke();
+        graphCtx.restore();
+      }
+
+      graphCtx.save();
+      graphCtx.beginPath();
+      graphCtx.rect(gLeft, gTop, gW, gH);
+      graphCtx.clip();
+      graphCtx.strokeStyle = bbColor.css;
+      graphCtx.lineWidth = 2.4;
+      graphCtx.beginPath();
+      for (let px = 0; px <= gW; px += 2) {
+        const lamUm = (px / gW) * maxLambdaUm;
+        const py = gBottom - (planckI(lamUm, T) / scaleMax) * gH;
+        if (px === 0) graphCtx.moveTo(gLeft + px, py);
+        else graphCtx.lineTo(gLeft + px, py);
+      }
+      graphCtx.stroke();
+      graphCtx.restore();
+
+      if (peakLambdaUm <= maxLambdaUm) {
+        const peakX = gLeft + (peakLambdaUm / maxLambdaUm) * gW;
+        const peakY = gBottom - (peakI / scaleMax) * gH;
+        graphCtx.fillStyle = "#38bdf8";
+        graphCtx.beginPath();
+        graphCtx.arc(peakX, peakY, 3.5, 0, Math.PI * 2);
+        graphCtx.fill();
+        graphCtx.font = "600 9px 'JetBrains Mono', monospace";
+        graphCtx.textAlign = peakX > gRight - 85 ? "right" : "left";
+        graphCtx.fillText(`λ_maks=${formatID(peakLambdaUm, 2)}μm`, peakX + (peakX > gRight - 85 ? -5 : 5), Math.max(gTop + 12, peakY - 5));
+      }
+    }
+
+    // ============================================================================
+    // RENDERER MODUL 2: EFEK FOTOLISTRIK (DIKALIBRASI UNTUK simH ~ 255px)
+    // Katoda/Emitor KIRI, Anoda/Kolektor KANAN TENGAH-BAWAH,
+    // Sumber Cahaya KANAN ATAS menyorot miring BEBAS melewati celah ke Katoda KIRI!
+    // ============================================================================
+    function renderMod2Sim(dt) {
+      const f_Hz = statePE.freq14 * 1e14;
+      const E_photon = PHYS.h_eVs * f_Hz;
+      const K_max = Math.max(0, E_photon - statePE.phi);
+      const V_stop = K_max;
+      const lambda_nm = (PHYS.c / f_Hz) * 1e9;
+      const beamColor = getSpectrumColor(statePE.freq14, 1);
+
+      const tubeCenterX = simW * 0.43;
+      const tubeCenterY = simH * 0.46;
+      const tubeW = Math.min(310, simW * 0.62);
+      const tubeH = Math.min(118, simH * 0.47);
+      const tubeLeft = tubeCenterX - tubeW / 2;
+      const tubeRight = tubeCenterX + tubeW / 2;
+
+      // Katoda / Emiter (KIRI): tinggi penuh agar menerima sorotan foton
+      const plateE_X = tubeLeft + 34;
+      const plateE_Top = tubeCenterY - tubeH * 0.35;
+      const plateE_Bot = tubeCenterY + tubeH * 0.35;
+      const plateE_H = plateE_Bot - plateE_Top;
+
+      // Anoda / Kolektor (KANAN TENGAH-BAWAH): terpisah jelas di bawah lintasan sinar
+      const plateC_X = tubeRight - 34;
+      const plateC_Top = tubeCenterY - tubeH * 0.02;
+      const plateC_Bot = tubeCenterY + tubeH * 0.35;
+      const plateC_H = plateC_Bot - plateC_Top;
+
+      // Lampu Sumber Cahaya di sudut KANAN ATAS menyorot miring melewati ruang atas tabung
+      // langsung menuju Katoda kiri tanpa menyentuh pelat logam Anoda kanan!
+      const lampX = tubeRight + Math.min(68, simW * 0.14);
+      const lampY = tubeCenterY - tubeH * 0.58;
+
+      // 1. Berkas cahaya monokromatik (Kanan Atas -> Katoda Kiri)
+      simCtx.save();
+      const lightGrad = simCtx.createLinearGradient(lampX, lampY, plateE_X, tubeCenterY);
+      lightGrad.addColorStop(0, getSpectrumColor(statePE.freq14, 0.52 * (statePE.intensity / 100)));
+      lightGrad.addColorStop(1, getSpectrumColor(statePE.freq14, 0.16 * (statePE.intensity / 100)));
+      simCtx.fillStyle = lightGrad;
+      simCtx.beginPath();
+      simCtx.moveTo(lampX - 6, lampY - 5);
+      simCtx.lineTo(plateE_X, plateE_Top + 3);
+      simCtx.lineTo(plateE_X, plateE_Bot - 3);
+      simCtx.lineTo(lampX + 4, lampY + 7);
+      simCtx.closePath();
+      simCtx.fill();
+
+      // Rumah Lampu Sumber Cahaya
+      simCtx.translate(lampX, lampY);
+      simCtx.rotate(Math.atan2(tubeCenterY - lampY, plateE_X - lampX));
+      simCtx.fillStyle = "#334155";
+      simCtx.fillRect(-14, -8, 20, 16);
+      simCtx.fillStyle = beamColor;
+      simCtx.fillRect(5, -6.5, 5, 13);
+      simCtx.restore();
+
+      simCtx.fillStyle = "#e2e8f0";
+      simCtx.font = "600 9.5px Inter, sans-serif";
+      simCtx.textAlign = "right";
+      simCtx.fillText(`Sumber Cahaya (λ=${Math.round(lambda_nm)} nm)`, simW - 10, Math.max(14, lampY - 12));
+
+      // Spawn paket foton
+      statePE.spawnTimer += dt * (2.5 + (statePE.intensity / 100) * 13);
+      while (statePE.spawnTimer >= 1) {
+        statePE.spawnTimer -= 1;
+        const targetY = plateE_Top + 5 + Math.random() * (plateE_H - 10);
+        statePE.photons.push({
+          t: 0,
+          sx: lampX - 5,
+          sy: lampY + 1,
+          ex: plateE_X,
+          ey: targetY
+        });
+      }
+
+      // 2. Tabung Vakum Kaca
+      simCtx.strokeStyle = "rgba(148, 163, 184, 0.45)";
+      simCtx.lineWidth = 2;
+      simCtx.fillStyle = "rgba(15, 23, 42, 0.42)";
+      simCtx.beginPath();
+      simCtx.roundRect(tubeLeft, tubeCenterY - tubeH / 2, tubeW, tubeH, tubeH / 2);
+      simCtx.fill();
+      simCtx.stroke();
+
+      // 3. Pelat Katoda / Emiter (KIRI)
+      simCtx.fillStyle = "#f59e0b";
+      simCtx.beginPath();
+      simCtx.roundRect(plateE_X - 5, plateE_Top, 8, plateE_H, 3);
+      simCtx.fill();
+      simCtx.fillStyle = "#fcd34d";
+      simCtx.font = "bold 9.5px Inter, sans-serif";
+      simCtx.textAlign = "center";
+      simCtx.fillText(`Katoda (${statePE.metalName})`, plateE_X + 12, tubeCenterY - tubeH / 2 - 8);
+
+      // 4. Pelat Anoda / Kolektor (KANAN TENGAH-BAWAH)
+      simCtx.fillStyle = "#38bdf8";
+      simCtx.beginPath();
+      simCtx.roundRect(plateC_X - 3, plateC_Top, 8, plateC_H, 3);
+      simCtx.fill();
+      simCtx.fillStyle = "#7dd3fc";
+      simCtx.font = "bold 9.5px Inter, sans-serif";
+      simCtx.textAlign = "left";
+      simCtx.fillText("Anoda", plateC_X - 10, plateC_Top - 7);
+
+      // Update & gambar paket foton
+      for (let i = statePE.photons.length - 1; i >= 0; i--) {
+        const p = statePE.photons[i];
+        p.t += dt * 2.2;
+        if (p.t >= 1) {
+          if (E_photon > statePE.phi) {
+            const ke = K_max * (0.35 + 0.65 * Math.random());
+            const v0_px = 80 + Math.sqrt(ke) * 115;
+            const targetCY = plateC_Top + 4 + Math.random() * (plateC_H - 8);
+            const vy_init = ((targetCY - p.ey) / (plateC_X - plateE_X)) * v0_px;
+            statePE.electrons.push({
+              x: plateE_X + 5,
+              y: p.ey,
+              vx: v0_px,
+              vy: vy_init,
+              ke: ke
+            });
+          }
+          statePE.photons.splice(i, 1);
+          continue;
+        }
+        const px = p.sx + (p.ex - p.sx) * p.t;
+        const py = p.sy + (p.ey - p.sy) * p.t;
+        simCtx.fillStyle = beamColor;
+        simCtx.beginPath();
+        simCtx.arc(px, py, 3.2, 0, Math.PI * 2);
+        simCtx.fill();
+        simCtx.fillStyle = "#ffffff";
+        simCtx.beginPath();
+        simCtx.arc(px, py, 1.4, 0, Math.PI * 2);
+        simCtx.fill();
+      }
+
+      // Kinematika Fotoelektron (Katoda Kiri -> Anoda Kanan)
+      const gapDist = plateC_X - plateE_X;
+      const vInitMax = 80 + Math.sqrt(Math.max(0.01, K_max)) * 115;
+      const accelScale = (vInitMax * vInitMax) / (2 * gapDist * Math.max(0.01, V_stop));
+      const ax = statePE.voltage * accelScale;
+
+      for (let i = statePE.electrons.length - 1; i >= 0; i--) {
+        const el = statePE.electrons[i];
+        const elV0 = 80 + Math.sqrt(el.ke) * 115;
+        const elAccel = statePE.voltage < 0
+          ? statePE.voltage * ((elV0 * elV0) / (2 * gapDist * Math.max(0.01, el.ke)))
+          : ax;
+
+        el.vx += elAccel * dt;
+        el.x += el.vx * dt;
+        el.y += el.vy * dt;
+
+        if (el.x >= plateC_X - 3 || el.x < plateE_X + 2 || Math.abs(el.y - tubeCenterY) > tubeH * 0.45) {
+          statePE.electrons.splice(i, 1);
+          continue;
+        }
+
+        simCtx.fillStyle = "rgba(56, 189, 248, 0.35)";
+        simCtx.beginPath();
+        simCtx.arc(el.x, el.y, 4.8, 0, Math.PI * 2);
+        simCtx.fill();
+
+        simCtx.fillStyle = "#38bdf8";
+        simCtx.beginPath();
+        simCtx.arc(el.x, el.y, 2.6, 0, Math.PI * 2);
+        simCtx.fill();
+      }
+
+      // Sirkuit Bawah: Sumber Tegangan V_AC & Amperemeter
+      const wireY = simH - 22;
+      simCtx.strokeStyle = "#64748b";
+      simCtx.lineWidth = 1.6;
+      simCtx.beginPath();
+      simCtx.moveTo(plateE_X, plateE_Bot);
+      simCtx.lineTo(plateE_X, wireY);
+      simCtx.lineTo(plateC_X, wireY);
+      simCtx.lineTo(plateC_X, plateC_Bot);
+      simCtx.stroke();
+
+      let current_uA = 0;
+      if (E_photon > statePE.phi && statePE.voltage > -V_stop) {
+        const satCurrent = (statePE.intensity / 100) * 8.0;
+        current_uA = statePE.voltage >= 0
+          ? satCurrent * (0.75 + 0.25 * (1 - Math.exp(-statePE.voltage * 1.4)))
+          : satCurrent * 0.75 * Math.pow(Math.max(0, (statePE.voltage + V_stop) / V_stop), 1.35);
+      }
+
+      const b1X = tubeCenterX - 58;
+      const b2X = tubeCenterX + 58;
+      simCtx.fillStyle = "#0f172a";
+      simCtx.strokeStyle = "#38bdf8";
+      simCtx.lineWidth = 1.3;
+      simCtx.beginPath();
+      simCtx.roundRect(b1X - 46, wireY - 11, 92, 22, 6);
+      simCtx.fill();
+      simCtx.stroke();
+      simCtx.fillStyle = "#e0f2fe";
+      simCtx.font = "600 9.5px 'JetBrains Mono', monospace";
+      simCtx.textAlign = "center";
+      simCtx.fillText(`V_AC=${statePE.voltage >= 0 ? "+" : ""}${formatID(statePE.voltage, 2)}V`, b1X, wireY + 3);
+
+      simCtx.fillStyle = "#0f172a";
+      simCtx.strokeStyle = "#10b981";
+      simCtx.beginPath();
+      simCtx.roundRect(b2X - 46, wireY - 11, 92, 22, 6);
+      simCtx.fill();
+      simCtx.stroke();
+      simCtx.fillStyle = "#a7f3d0";
+      simCtx.fillText(`A: ${formatID(current_uA, 2)} μA`, b2X, wireY + 3);
+    }
+
+    function renderMod2Graph() {
+      if (statePE.graphMode === "iv") {
+        renderMod2IVGraph();
+        return;
+      }
+
+      // GRAFIK 1: Linearitas Energi Kinetik Maksimum K_max (eV) vs Frekuensi f (x 10^14 Hz)
+      const f_Hz = statePE.freq14 * 1e14;
+      const E_photon = PHYS.h_eVs * f_Hz;
+      const K_max = Math.max(0, E_photon - statePE.phi);
+      const fc_14 = (statePE.phi / PHYS.h_eVs) / 1e14;
+
+      const gLeft = 36, gRight = grW - 14, gTop = 12, gBottom = grH - 22;
+      const gW = gRight - gLeft, gH = gBottom - gTop;
+
+      const minE = -7.0;
+      const maxE = 5.5;
+      const rangeE = maxE - minE;
+      const zeroY = gTop + (maxE / rangeE) * gH;
+      const maxF14 = 20.0;
+
+      graphCtx.fillStyle = "rgba(15, 23, 42, 0.72)";
+      graphCtx.fillRect(gLeft, gTop, gW, gH);
+
+      // Kisi Y
+      graphCtx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      graphCtx.lineWidth = 1;
+      for (let eTick = -6; eTick <= 4; eTick += 2) {
+        const gy = gTop + ((maxE - eTick) / rangeE) * gH;
+        graphCtx.beginPath();
+        graphCtx.moveTo(gLeft, gy);
+        graphCtx.lineTo(gRight, gy);
+        graphCtx.stroke();
+
+        graphCtx.fillStyle = "#94a3b8";
+        graphCtx.font = "8.5px 'JetBrains Mono', monospace";
+        graphCtx.textAlign = "right";
+        graphCtx.fillText(`${eTick}`, gLeft - 4, gy + 3);
+      }
+
+      // Sumbu X (K_max = 0) dan Sumbu Y (f = 0)
+      graphCtx.strokeStyle = "#64748b";
+      graphCtx.lineWidth = 1.2;
+      graphCtx.beginPath();
+      graphCtx.moveTo(gLeft, gTop);
+      graphCtx.lineTo(gLeft, gBottom);
+      graphCtx.moveTo(gLeft, zeroY);
+      graphCtx.lineTo(gRight, zeroY);
+      graphCtx.stroke();
+
+      // Label X
+      graphCtx.fillStyle = "#94a3b8";
+      graphCtx.font = "8.5px 'JetBrains Mono', monospace";
+      graphCtx.textAlign = "center";
+      for (let fTick = 4; fTick <= 20; fTick += 4) {
+        const gx = gLeft + (fTick / maxF14) * gW;
+        graphCtx.fillText(`${fTick}`, gx, zeroY + 10);
+      }
+      graphCtx.fillStyle = "#cbd5e1";
+      graphCtx.font = "600 9.5px Inter, sans-serif";
+      graphCtx.fillText("Frekuensi f (×10¹⁴ Hz)", (gLeft + gRight) / 2, grH - 3);
+
+      // Label Y
+      graphCtx.save();
+      graphCtx.translate(10, (gTop + gBottom) / 2);
+      graphCtx.rotate(-Math.PI / 2);
+      graphCtx.fillStyle = "#cbd5e1";
+      graphCtx.font = "600 9.5px Inter, sans-serif";
+      graphCtx.textAlign = "center";
+      graphCtx.fillText("K_max (eV)", 0, 0);
+      graphCtx.restore();
+
+      const yIntercept = gTop + ((maxE - (-statePE.phi)) / rangeE) * gH;
+      const xFc = gLeft + (fc_14 / maxF14) * gW;
+
+      graphCtx.save();
+      graphCtx.beginPath();
+      graphCtx.rect(gLeft, gTop, gW, gH);
+      graphCtx.clip();
+
+      // Garis ekstrapolasi ke -φ
+      graphCtx.strokeStyle = "rgba(251, 191, 36, 0.75)";
+      graphCtx.lineWidth = 1.5;
+      graphCtx.setLineDash([4, 3]);
+      graphCtx.beginPath();
+      graphCtx.moveTo(gLeft, yIntercept);
+      graphCtx.lineTo(xFc, zeroY);
+      graphCtx.stroke();
+      graphCtx.setLineDash([]);
+
+      // Garis linear K_max = hf - φ (kemiringan tetap h)
+      const endE = PHYS.h_eVs * maxF14 * 1e14 - statePE.phi;
+      const endY = gTop + ((maxE - endE) / rangeE) * gH;
+      graphCtx.strokeStyle = "#38bdf8";
+      graphCtx.lineWidth = 2.4;
+      graphCtx.beginPath();
+      graphCtx.moveTo(xFc, zeroY);
+      graphCtx.lineTo(gRight, endY);
+      graphCtx.stroke();
+
+      // Titik -φ
+      graphCtx.fillStyle = "#fbbf24";
+      graphCtx.beginPath();
+      graphCtx.arc(gLeft, yIntercept, 3.5, 0, Math.PI * 2);
+      graphCtx.fill();
+      graphCtx.font = "600 8.5px 'JetBrains Mono', monospace";
+      graphCtx.textAlign = "left";
+      graphCtx.fillText(`-φ=-${formatID(statePE.phi, 2)}`, gLeft + 5, Math.min(gBottom - 3, yIntercept + 3));
+
+      // Titik f_c
+      graphCtx.fillStyle = "#c084fc";
+      graphCtx.beginPath();
+      graphCtx.arc(xFc, zeroY, 4, 0, Math.PI * 2);
+      graphCtx.fill();
+      graphCtx.textAlign = "center";
+      graphCtx.fillText(`f_c=${formatID(fc_14, 1)}`, xFc, zeroY - 6);
+
+      // Titik indikator aktif
+      const curX = gLeft + (statePE.freq14 / maxF14) * gW;
+      const curY = gTop + ((maxE - K_max) / rangeE) * gH;
+      graphCtx.strokeStyle = "rgba(16, 185, 129, 0.45)";
+      graphCtx.lineWidth = 1;
+      graphCtx.setLineDash([3, 3]);
+      graphCtx.beginPath();
+      graphCtx.moveTo(curX, zeroY);
+      graphCtx.lineTo(curX, curY);
+      graphCtx.lineTo(gLeft, curY);
+      graphCtx.stroke();
+      graphCtx.setLineDash([]);
+
+      graphCtx.fillStyle = K_max > 0 ? "#10b981" : "#f43f5e";
+      graphCtx.beginPath();
+      graphCtx.arc(curX, curY, 4.8, 0, Math.PI * 2);
+      graphCtx.fill();
+      graphCtx.strokeStyle = "#ffffff";
+      graphCtx.lineWidth = 1.3;
+      graphCtx.stroke();
+
+      graphCtx.fillStyle = "#e0f2fe";
+      graphCtx.font = "600 8.5px 'JetBrains Mono', monospace";
+      graphCtx.textAlign = curX > gRight - 95 ? "right" : "left";
+      graphCtx.fillText(`(${formatID(statePE.freq14, 1)}; ${formatID(K_max, 2)}eV)`, curX + (curX > gRight - 95 ? -6 : 6), Math.max(gTop + 11, curY - 6));
+
+      graphCtx.restore();
+    }
+
+    function renderMod2IVGraph() {
+      // GRAFIK 2: Karakteristik Arus Fotoelektrik I (μA) vs Tegangan Terpasang ΔV (V)
+      const f_Hz = statePE.freq14 * 1e14;
+      const E_photon = PHYS.h_eVs * f_Hz;
+      const K_max = Math.max(0, E_photon - statePE.phi);
+      const V_stop = K_max;
+      const isEmitting = E_photon > statePE.phi;
+
+      const gLeft = 36, gRight = grW - 14, gTop = 14, gBottom = grH - 22;
+      const gW = gRight - gLeft, gH = gBottom - gTop;
+
+      const minV = -4.5;
+      const maxV = 4.5;
+      const rangeV = maxV - minV;
+      const maxI = 9.5; // μA
+
+      const vToX = (v) => gLeft + ((v - minV) / rangeV) * gW;
+      const iToY = (curr) => gBottom - (curr / maxI) * gH;
+      const zeroX = vToX(0);
+
+      // Latar plot
+      graphCtx.fillStyle = "rgba(15, 23, 42, 0.72)";
+      graphCtx.fillRect(gLeft, gTop, gW, gH);
+
+      // Kisi horizontal arus I (μA)
+      graphCtx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      graphCtx.lineWidth = 1;
+      for (let iTick = 2; iTick <= 8; iTick += 2) {
+        const gy = iToY(iTick);
+        graphCtx.beginPath();
+        graphCtx.moveTo(gLeft, gy);
+        graphCtx.lineTo(gRight, gy);
+        graphCtx.stroke();
+
+        graphCtx.fillStyle = "#94a3b8";
+        graphCtx.font = "8.5px 'JetBrains Mono', monospace";
+        graphCtx.textAlign = "right";
+        graphCtx.fillText(`${iTick}`, gLeft - 4, gy + 3);
+      }
+
+      // Sumbu X (I = 0) dan Sumbu Y (ΔV = 0)
+      graphCtx.strokeStyle = "#64748b";
+      graphCtx.lineWidth = 1.2;
+      graphCtx.beginPath();
+      graphCtx.moveTo(zeroX, gTop);
+      graphCtx.lineTo(zeroX, gBottom);
+      graphCtx.moveTo(gLeft, gBottom);
+      graphCtx.lineTo(gRight, gBottom);
+      graphCtx.stroke();
+
+      // Label sumbu horizontal ΔV (V)
+      graphCtx.fillStyle = "#94a3b8";
+      graphCtx.font = "8.5px 'JetBrains Mono', monospace";
+      graphCtx.textAlign = "center";
+      for (let vTick = -4; vTick <= 4; vTick += 2) {
+        const gx = vToX(vTick);
+        graphCtx.fillText(`${vTick > 0 ? "+" : ""}${vTick}`, gx, gBottom + 10);
+      }
+      graphCtx.fillStyle = "#cbd5e1";
+      graphCtx.font = "600 9.5px Inter, sans-serif";
+      graphCtx.fillText("Tegangan Terpasang ΔV (V)", (gLeft + gRight) / 2, grH - 3);
+
+      // Label sumbu vertikal Arus I (μA)
+      graphCtx.save();
+      graphCtx.translate(10, (gTop + gBottom) / 2);
+      graphCtx.rotate(-Math.PI / 2);
+      graphCtx.fillStyle = "#cbd5e1";
+      graphCtx.font = "600 9.5px Inter, sans-serif";
+      graphCtx.textAlign = "center";
+      graphCtx.fillText("Arus I (μA)", 0, 0);
+      graphCtx.restore();
+
+      // Fungsi perhitungan arus I(ΔV) yang konsisten dengan model fisik simulasi
+      function calcPhotoCurrent(v, intensityPct) {
+        if (!isEmitting || v <= -V_stop) return 0;
+        const satCurrent = (intensityPct / 100) * 8.0;
+        return v >= 0
+          ? satCurrent * (0.75 + 0.25 * (1 - Math.exp(-v * 1.4)))
+          : satCurrent * 0.75 * Math.pow(Math.max(0, (v + V_stop) / V_stop), 1.35);
+      }
+
+      graphCtx.save();
+      graphCtx.beginPath();
+      graphCtx.rect(gLeft, gTop, gW, gH);
+      graphCtx.clip();
+
+      if (!isEmitting) {
+        // Ketika f <= fc: arus datar di I = 0 untuk seluruh ΔV
+        graphCtx.strokeStyle = "#f43f5e";
+        graphCtx.lineWidth = 2.4;
+        graphCtx.beginPath();
+        graphCtx.moveTo(gLeft, gBottom - 1);
+        graphCtx.lineTo(gRight, gBottom - 1);
+        graphCtx.stroke();
+
+        graphCtx.fillStyle = "#fda4af";
+        graphCtx.font = "600 9px 'JetBrains Mono', monospace";
+        graphCtx.textAlign = "center";
+        graphCtx.fillText("f ≤ f_c : Tidak Ada Emisi (I = 0 μA)", (gLeft + gRight) / 2, gTop + 26);
+      } else {
+        // 1. Kurva pembanding intensitas referensi (30% atau 85%) agar terlihat ΔVs tetap konstan
+        const refIntensity = statePE.intensity > 45 ? 30 : 85;
+        graphCtx.strokeStyle = "rgba(148, 163, 184, 0.42)";
+        graphCtx.lineWidth = 1.4;
+        graphCtx.setLineDash([4, 3]);
+        graphCtx.beginPath();
+        for (let px = 0; px <= gW; px += 2) {
+          const v = minV + (px / gW) * rangeV;
+          const py = iToY(calcPhotoCurrent(v, refIntensity));
+          if (px === 0) graphCtx.moveTo(gLeft + px, py);
+          else graphCtx.lineTo(gLeft + px, py);
+        }
+        graphCtx.stroke();
+        graphCtx.setLineDash([]);
+
+        // Label kurva pembanding
+        const refSatY = iToY((refIntensity / 100) * 8.0);
+        graphCtx.fillStyle = "rgba(148, 163, 184, 0.75)";
+        graphCtx.font = "8px 'JetBrains Mono', monospace";
+        graphCtx.textAlign = "right";
+        graphCtx.fillText(`Pembanding (${refIntensity}%)`, gRight - 4, Math.max(gTop + 10, refSatY - 3));
+
+        // 2. Kurva utama I(ΔV) sesuai intensitas aktif
+        graphCtx.strokeStyle = "#10b981";
+        graphCtx.lineWidth = 2.4;
+        graphCtx.beginPath();
+        for (let px = 0; px <= gW; px += 2) {
+          const v = minV + (px / gW) * rangeV;
+          const py = iToY(calcPhotoCurrent(v, statePE.intensity));
+          if (px === 0) graphCtx.moveTo(gLeft + px, py);
+          else graphCtx.lineTo(gLeft + px, py);
+        }
+        graphCtx.stroke();
+
+        // Garis bantu I_sat
+        const satI = (statePE.intensity / 100) * 8.0;
+        const satY = iToY(satI);
+        graphCtx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+        graphCtx.lineWidth = 1;
+        graphCtx.setLineDash([3, 3]);
+        graphCtx.beginPath();
+        graphCtx.moveTo(gLeft, satY);
+        graphCtx.lineTo(gRight, satY);
+        graphCtx.stroke();
+        graphCtx.setLineDash([]);
+
+        graphCtx.fillStyle = "#7dd3fc";
+        graphCtx.font = "600 8.5px 'JetBrains Mono', monospace";
+        graphCtx.textAlign = "left";
+        graphCtx.fillText(`I_sat=${formatID(satI, 2)}μA`, gLeft + 4, Math.max(gTop + 10, satY - 4));
+
+        // Titik dan label Potensial Henti (-ΔV_s)
+        const vStopX = vToX(-V_stop);
+        if (vStopX >= gLeft && vStopX <= gRight) {
+          graphCtx.fillStyle = "#fbbf24";
+          graphCtx.beginPath();
+          graphCtx.arc(vStopX, gBottom, 4, 0, Math.PI * 2);
+          graphCtx.fill();
+
+          graphCtx.font = "600 8.5px 'JetBrains Mono', monospace";
+          graphCtx.textAlign = vStopX < gLeft + 45 ? "left" : "center";
+          graphCtx.fillText(`-ΔVs=-${formatID(V_stop, 2)}V`, vStopX, gBottom - 7);
+        }
+      }
+
+      // 3. Titik indikator real-time (ΔV, I) sesuai slider Tegangan & parameter aktif
+      const curI = calcPhotoCurrent(statePE.voltage, statePE.intensity);
+      const curX = vToX(statePE.voltage);
+      const curY = iToY(curI);
+
+      graphCtx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+      graphCtx.lineWidth = 1;
+      graphCtx.setLineDash([3, 3]);
+      graphCtx.beginPath();
+      graphCtx.moveTo(curX, gBottom);
+      graphCtx.lineTo(curX, curY);
+      graphCtx.lineTo(gLeft, curY);
+      graphCtx.stroke();
+      graphCtx.setLineDash([]);
+
+      graphCtx.fillStyle = curI > 0 ? "#38bdf8" : "#f43f5e";
+      graphCtx.beginPath();
+      graphCtx.arc(curX, curY, 4.8, 0, Math.PI * 2);
+      graphCtx.fill();
+      graphCtx.strokeStyle = "#ffffff";
+      graphCtx.lineWidth = 1.3;
+      graphCtx.stroke();
+
+      graphCtx.fillStyle = "#e0f2fe";
+      graphCtx.font = "600 8.5px 'JetBrains Mono', monospace";
+      graphCtx.textAlign = curX > gRight - 95 ? "right" : "left";
+      const vSign = statePE.voltage > 0 ? "+" : "";
+      graphCtx.fillText(
+        `(${vSign}${formatID(statePE.voltage, 2)}V; ${formatID(curI, 2)}μA)`,
+        curX + (curX > gRight - 95 ? -6 : 6),
+        Math.max(gTop + 11, curY - 7)
+      );
+
+      graphCtx.restore();
+    }
+
+    // ============================================================================
+    // RENDERER MODUL 3: HAMBURAN COMPTON + DIAGRAM VEKTOR MOMENTUM p = p' + p_e
+    // ============================================================================
+    function drawWaveArrowOn(ctx, x1, y1, x2, y2, wavelengthPx, ampPx, color, label) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 8) return;
+      const angle = Math.atan2(dy, dx);
+
+      ctx.save();
+      ctx.translate(x1, y1);
+      ctx.rotate(angle);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.1;
+      ctx.beginPath();
+      const waveLen = Math.max(0, len - 11);
+      for (let x = 0; x <= waveLen; x += 2) {
+        const y = Math.sin((x / wavelengthPx) * Math.PI * 2 - animTime * 8) * ampPx;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.lineTo(len - 5, 0);
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(len, 0);
+      ctx.lineTo(len - 8, -4);
+      ctx.lineTo(len - 8, 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      if (label) {
+        ctx.fillStyle = color;
+        ctx.font = "600 9.5px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(label, (x1 + x2) / 2, (y1 + y2) / 2 - 11);
+      }
+    }
+
+    function renderMod3Sim(dt) {
+      stateComp.pulseProgress += dt * 0.45;
+      if (stateComp.pulseProgress > 1) stateComp.pulseProgress = 0;
+
+      const collX = simW * 0.36;
+      const collY = simH * 0.52;
+      const thetaRad = (stateComp.thetaDeg * Math.PI) / 180;
+      const deltaL = PHYS.lambdaC_nm * (1 - Math.cos(thetaRad));
+      const lambdaPrime = stateComp.lambda0 + deltaL;
+
+      let phiRad = Math.PI / 2;
+      if (stateComp.thetaDeg > 0) {
+        phiRad = Math.atan2(
+          stateComp.lambda0 * Math.sin(thetaRad),
+          lambdaPrime - stateComp.lambda0 * Math.cos(thetaRad)
+        );
+      }
+
+      simCtx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+      simCtx.setLineDash([4, 4]);
+      simCtx.lineWidth = 1;
+      simCtx.beginPath();
+      simCtx.moveTo(18, collY);
+      simCtx.lineTo(simW * 0.68, collY);
+      simCtx.stroke();
+      simCtx.setLineDash([]);
+
+      const visWave0 = 10 + stateComp.lambda0 * 65;
+      const visWavePrime = visWave0 * (lambdaPrime / stateComp.lambda0);
+      const rayLen = Math.min(simW * 0.28, simH * 0.38);
+      const p = stateComp.pulseProgress;
+
+      if (p < 0.45) {
+        const frac = p / 0.45;
+        const startX = collX - rayLen;
+        drawWaveArrowOn(simCtx, startX, collY, startX + rayLen * frac, collY, visWave0, 4.5, "#a855f7", `Foton λ₀=${formatID(stateComp.lambda0, 3)}nm`);
+
+        simCtx.fillStyle = "rgba(56, 189, 248, 0.25)";
+        simCtx.beginPath();
+        simCtx.arc(collX, collY, 13, 0, Math.PI * 2);
+        simCtx.fill();
+        simCtx.fillStyle = "#38bdf8";
+        simCtx.beginPath();
+        simCtx.arc(collX, collY, 6.5, 0, Math.PI * 2);
+        simCtx.fill();
+        simCtx.fillStyle = "#e0f2fe";
+        simCtx.font = "600 9.5px Inter, sans-serif";
+        simCtx.textAlign = "center";
+        simCtx.fillText("e⁻ Diam", collX, collY + 22);
+      } else {
+        const frac = (p - 0.45) / 0.55;
+        drawWaveArrowOn(simCtx, collX - rayLen, collY, collX - 8, collY, visWave0, 4, "rgba(168, 85, 247, 0.35)", "");
+
+        const scatDist = rayLen * frac;
+        const sx2 = collX + Math.cos(-thetaRad) * scatDist;
+        const sy2 = collY + Math.sin(-thetaRad) * scatDist;
+        drawWaveArrowOn(simCtx, collX, collY, sx2, sy2, visWavePrime, 5, "#38bdf8", "");
+
+        if (stateComp.thetaDeg > 5) {
+          simCtx.strokeStyle = "#38bdf8";
+          simCtx.lineWidth = 1.2;
+          simCtx.beginPath();
+          simCtx.arc(collX, collY, 24, -thetaRad, 0);
+          simCtx.stroke();
+          simCtx.fillStyle = "#7dd3fc";
+          simCtx.font = "600 9.5px Inter, sans-serif";
+          simCtx.textAlign = "left";
+          simCtx.fillText(`θ=${stateComp.thetaDeg}°`, collX + 27, collY - 8);
+        }
+
+        if (stateComp.thetaDeg > 0) {
+          const recoilMax = rayLen * 0.85 * Math.sin(thetaRad / 2);
+          const recDist = Math.max(22, recoilMax) * frac;
+          const ex2 = collX + Math.cos(phiRad) * recDist;
+          const ey2 = collY + Math.sin(phiRad) * recDist;
+
+          simCtx.strokeStyle = "#10b981";
+          simCtx.lineWidth = 2;
+          simCtx.beginPath();
+          simCtx.moveTo(collX, collY);
+          simCtx.lineTo(ex2, ey2);
+          simCtx.stroke();
+
+          simCtx.fillStyle = "#10b981";
+          simCtx.beginPath();
+          simCtx.arc(ex2, ey2, 5.8, 0, Math.PI * 2);
+          simCtx.fill();
+          simCtx.fillStyle = "#ffffff";
+          simCtx.font = "bold 8.5px Inter, sans-serif";
+          simCtx.textAlign = "center";
+          simCtx.fillText("e⁻", ex2, ey2 + 3);
+
+          simCtx.strokeStyle = "#10b981";
+          simCtx.lineWidth = 1.2;
+          simCtx.beginPath();
+          simCtx.arc(collX, collY, 20, 0, phiRad);
+          simCtx.stroke();
+          simCtx.fillStyle = "#6ee7b7";
+          simCtx.font = "600 9.5px Inter, sans-serif";
+          simCtx.textAlign = "left";
+          simCtx.fillText(`φ=${formatID((phiRad * 180) / Math.PI, 1)}°`, collX + 24, collY + 16);
+        }
+      }
+
+      // Diagram Vektor Kekekalan Momentum p = p' + p_e di kotak kanan dalam kanvas
+      const boxLeft = simW * 0.70;
+      const boxW = simW - boxLeft - 10;
+      const boxTop = 16;
+      const boxH = simH - 32;
+      simCtx.fillStyle = "rgba(15, 23, 42, 0.85)";
+      simCtx.strokeStyle = "#334155";
+      simCtx.lineWidth = 1.1;
+      simCtx.beginPath();
+      simCtx.roundRect(boxLeft, boxTop, boxW, boxH, 8);
+      simCtx.fill();
+      simCtx.stroke();
+
+      simCtx.fillStyle = "#cbd5e1";
+      simCtx.font = "600 9.5px Inter, sans-serif";
+      simCtx.textAlign = "center";
+      simCtx.fillText("Vektor p = p' + p_e", boxLeft + boxW / 2, boxTop + 14);
+
+      const vecScale = Math.min(boxW * 0.74, 72);
+      const originX = boxLeft + 14;
+      const originY = boxTop + boxH * 0.62;
+      const p0Len = vecScale;
+      const pPrimeLen = vecScale * (stateComp.lambda0 / lambdaPrime);
+
+      // Vektor p (datang, ungu)
+      drawVecLine(simCtx, originX, originY, originX + p0Len, originY, "#a855f7", "p");
+      // Vektor p' (terhambur, biru)
+      const ppx = originX + Math.cos(-thetaRad) * pPrimeLen;
+      const ppy = originY + Math.sin(-thetaRad) * pPrimeLen;
+      drawVecLine(simCtx, originX, originY, ppx, ppy, "#38bdf8", "p'");
+      // Vektor p_e (elektron pental, hijau: p_e = p - p')
+      if (stateComp.thetaDeg > 2) {
+        drawVecLine(simCtx, ppx, ppy, originX + p0Len, originY, "#10b981", "p_e");
+      }
+    }
+
+    function drawVecLine(ctx, x1, y1, x2, y2, color, lbl) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 6 * Math.cos(ang - 0.4), y2 - 6 * Math.sin(ang - 0.4));
+      ctx.lineTo(x2 - 6 * Math.cos(ang + 0.4), y2 - 6 * Math.sin(ang + 0.4));
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.font = "bold 9px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(lbl, (x1 + x2) / 2, (y1 + y2) / 2 - 5);
+    }
+
+    function renderMod3Graph() {
+      const gLeft = 30, gRight = grW - 12, gTop = 14, gBottom = grH - 22;
+      const gW = gRight - gLeft, gH = gBottom - gTop;
+
+      graphCtx.fillStyle = "rgba(15, 23, 42, 0.72)";
+      graphCtx.fillRect(gLeft, gTop, gW, gH);
+      graphCtx.strokeStyle = "#475569";
+      graphCtx.lineWidth = 1.1;
+      graphCtx.beginPath();
+      graphCtx.moveTo(gLeft, gTop);
+      graphCtx.lineTo(gLeft, gBottom);
+      graphCtx.lineTo(gRight, gBottom);
+      graphCtx.stroke();
+
+      const thetaRad = (stateComp.thetaDeg * Math.PI) / 180;
+      const deltaL = PHYS.lambdaC_nm * (1 - Math.cos(thetaRad));
+      const lambdaPrime = stateComp.lambda0 + deltaL;
+
+      const minL = stateComp.lambda0 - 0.002;
+      const maxL = stateComp.lambda0 + 0.007;
+      const gammaW = 0.00038;
+
+      graphCtx.strokeStyle = "#38bdf8";
+      graphCtx.lineWidth = 2.2;
+      graphCtx.beginPath();
+      for (let px = 0; px <= gW; px += 2) {
+        const l = minL + (px / gW) * (maxL - minL);
+        const p0 = 0.65 / (1 + Math.pow((l - stateComp.lambda0) / gammaW, 2));
+        const p1 = 0.92 / (1 + Math.pow((l - lambdaPrime) / gammaW, 2));
+        const val = stateComp.thetaDeg === 0 ? 0.95 / (1 + Math.pow((l - stateComp.lambda0) / gammaW, 2)) : p0 + p1;
+        const py = gBottom - Math.min(0.95, val) * (gH - 12);
+        if (px === 0) graphCtx.moveTo(gLeft + px, py);
+        else graphCtx.lineTo(gLeft + px, py);
+      }
+      graphCtx.stroke();
+
+      const x0 = gLeft + ((stateComp.lambda0 - minL) / (maxL - minL)) * gW;
+      const x1 = gLeft + ((lambdaPrime - minL) / (maxL - minL)) * gW;
+      graphCtx.font = "600 9px 'JetBrains Mono', monospace";
+      graphCtx.textAlign = "center";
+      graphCtx.fillStyle = "#c084fc";
+      graphCtx.fillText(`λ₀=${formatID(stateComp.lambda0, 3)}`, x0, gBottom + 11);
+      if (stateComp.thetaDeg > 10) {
+        graphCtx.fillStyle = "#38bdf8";
+        graphCtx.fillText(`λ'=${formatID(lambdaPrime, 4)}`, x1, gBottom + 11);
+      }
+      graphCtx.fillStyle = "#cbd5e1";
+      graphCtx.font = "600 9.5px Inter, sans-serif";
+      graphCtx.fillText("Panjang Gelombang Terhambur λ (nm)", (gLeft + gRight) / 2, grH - 3);
+    }
+
+    // ============================================================================
+    // RENDERER MODUL 4: DUALITAS GELOMBANG-PARTIKEL & CELAH GANDA / PAKET GELOMBANG
+    // ============================================================================
+    function renderMod4Sim(dt) {
+      if (stateDS.viewMode === "packet") {
+        // Mode Paket Gelombang Terlokalisasi (v_g = dω/dk)
+        const momFactor = stateDS.momentumSlider / 55;
+        const wLeft = 24, wRight = simW - 20, wTop = 26, wBottom = simH - 22;
+        const wW = wRight - wLeft, wH = wBottom - wTop;
+        const midY = (wTop + wBottom) / 2;
+
+        simCtx.fillStyle = "rgba(15, 23, 42, 0.65)";
+        simCtx.fillRect(wLeft, wTop, wW, wH);
+        simCtx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+        simCtx.beginPath();
+        simCtx.moveTo(wLeft, midY);
+        simCtx.lineTo(wRight, midY);
+        simCtx.stroke();
+
+        simCtx.fillStyle = "#e2e8f0";
+        simCtx.font = "600 10.5px Inter, sans-serif";
+        simCtx.textAlign = "left";
+        simCtx.fillText(`Paket Gelombang Materi — Kecepatan Grup v_g = dω/dk = p/m`, wLeft, 17);
+
+        const xRange = 8.0;
+        const k0 = 6.5 * momFactor;
+        const vg = 1.6 * momFactor;
+        const vp = 3.2 * momFactor;
+        const packetCenter = (((animTime * vg + xRange) % (2 * xRange)) - xRange);
+        const sigmaK = 0.72;
+        const maxAmp = wH * 0.40;
+
+        // Gelombang pembawa dalam paket
+        simCtx.strokeStyle = "#10b981";
+        simCtx.lineWidth = 2.2;
+        simCtx.beginPath();
+        for (let px = 0; px <= wW; px += 2) {
+          const x = ((px / wW) * 2 - 1) * xRange;
+          const env = Math.exp(-Math.pow((x - packetCenter) * sigmaK, 2));
+          const psi = env * Math.cos(k0 * (x - packetCenter) - animTime * (vp - vg) * k0);
+          const py = midY - psi * maxAmp;
+          if (px === 0) simCtx.moveTo(wLeft + px, py);
+          else simCtx.lineTo(wLeft + px, py);
+        }
+        simCtx.stroke();
+
+        // Selubung paket
+        simCtx.strokeStyle = "#fbbf24";
+        simCtx.lineWidth = 1.5;
+        simCtx.setLineDash([4, 3]);
+        simCtx.beginPath();
+        for (let px = 0; px <= wW; px += 2) {
+          const x = ((px / wW) * 2 - 1) * xRange;
+          const env = Math.exp(-Math.pow((x - packetCenter) * sigmaK, 2));
+          const py = midY - env * maxAmp;
+          if (px === 0) simCtx.moveTo(wLeft + px, py);
+          else simCtx.lineTo(wLeft + px, py);
+        }
+        simCtx.stroke();
+        simCtx.setLineDash([]);
+
+        const cPx = wLeft + ((packetCenter + xRange) / (2 * xRange)) * wW;
+        if (cPx > wLeft + 15 && cPx < wRight - 15) {
+          simCtx.fillStyle = "#fbbf24";
+          simCtx.font = "600 9.5px 'JetBrains Mono', monospace";
+          simCtx.textAlign = "center";
+          simCtx.fillText("v_g →", cPx, midY - maxAmp - 5);
+        }
+        return;
+      }
+
+      // Mode Eksperimen Celah Ganda Partikel Tunggal
+      if (stateDS.streamOn) {
+        stateDS.spawnAccum += dt * 28;
+        while (stateDS.spawnAccum >= 1) {
+          stateDS.spawnAccum -= 1;
+          spawnDSParticle();
+        }
+      }
+
+      const sourceX = 38;
+      const barrierX = simW * 0.34;
+      const screenX = simW * 0.72;
+      const histX = screenX + 16;
+      const histW = simW - histX - 12;
+
+      const centerY = simH * 0.52;
+      const slitGap = simH * 0.18 * stateDS.slitDistFactor;
+      const slit1Y = centerY - slitGap / 2;
+      const slit2Y = centerY + slitGap / 2;
+      const slitOpening = 10;
+
+      // Sumber partikel
+      simCtx.fillStyle = "#334155";
+      simCtx.fillRect(sourceX - 18, centerY - 13, 24, 26);
+      simCtx.fillStyle = "#10b981";
+      simCtx.fillRect(sourceX + 6, centerY - 8, 4, 16);
+      simCtx.fillStyle = "#e2e8f0";
+      simCtx.font = "600 9.5px Inter, sans-serif";
+      simCtx.textAlign = "center";
+      simCtx.fillText("Sumber e⁻", sourceX, centerY - 19);
+
+      // Gelombang materi de Broglie
+      const momFactor = stateDS.momentumSlider / 55;
+      const waveSpacing = Math.max(9, 20 / momFactor);
+      const phaseShift = (animTime * 38) % waveSpacing;
+
+      simCtx.save();
+      simCtx.beginPath();
+      simCtx.rect(barrierX, 16, screenX - barrierX, simH - 28);
+      simCtx.clip();
+      const maxR = screenX - barrierX + 30;
+      for (let r = phaseShift; r < maxR; r += waveSpacing) {
+        simCtx.strokeStyle = stateDS.detectorOn ? "rgba(251, 191, 36, 0.14)" : "rgba(16, 185, 129, 0.25)";
+        simCtx.lineWidth = 1.2;
+        simCtx.beginPath();
+        simCtx.arc(barrierX, slit1Y, r, -Math.PI / 2, Math.PI / 2);
+        simCtx.stroke();
+        simCtx.beginPath();
+        simCtx.arc(barrierX, slit2Y, r, -Math.PI / 2, Math.PI / 2);
+        simCtx.stroke();
+      }
+      simCtx.restore();
+
+      // Penghalang Celah Ganda
+      simCtx.fillStyle = "#475569";
+      simCtx.fillRect(barrierX - 3, 16, 6, slit1Y - slitOpening / 2 - 16);
+      simCtx.fillRect(barrierX - 3, slit1Y + slitOpening / 2, 6, slitGap - slitOpening);
+      simCtx.fillRect(barrierX - 3, slit2Y + slitOpening / 2, 6, simH - 12 - (slit2Y + slitOpening / 2));
+
+      simCtx.fillStyle = "#cbd5e1";
+      simCtx.font = "600 9.5px Inter, sans-serif";
+      simCtx.textAlign = "center";
+      simCtx.fillText("Celah (d)", barrierX, 12);
+
+      if (stateDS.detectorOn) {
+        simCtx.fillStyle = "#fbbf24";
+        simCtx.beginPath();
+        simCtx.arc(barrierX + 9, slit1Y, 3.8, 0, Math.PI * 2);
+        simCtx.arc(barrierX + 9, slit2Y, 3.8, 0, Math.PI * 2);
+        simCtx.fill();
+      }
+
+      // Layar Detektor
+      const stripW = 20;
+      const screenTop = 16;
+      const screenBottom = simH - 14;
+      const screenH = screenBottom - screenTop;
+
+      simCtx.fillStyle = "#060a14";
+      simCtx.fillRect(screenX - stripW / 2, screenTop, stripW, screenH);
+      simCtx.strokeStyle = "#64748b";
+      simCtx.lineWidth = 1.3;
+      simCtx.strokeRect(screenX - stripW / 2, screenTop, stripW, screenH);
+      simCtx.fillStyle = "#e2e8f0";
+      simCtx.fillText("Layar", screenX, 12);
+
+      for (let i = stateDS.flyingParticles.length - 1; i >= 0; i--) {
+        const fp = stateDS.flyingParticles[i];
+        fp.progress += dt * 2.1;
+        if (fp.progress >= 1) {
+          stateDS.hits.push({ yNorm: fp.targetY, jitterX: fp.jitterX });
+          if (stateDS.hits.length > 3000) stateDS.hits.shift();
+          const bin = Math.floor(((fp.targetY + 1) / 2) * stateDS.histogram.length);
+          const safeBin = Math.max(0, Math.min(stateDS.histogram.length - 1, bin));
+          stateDS.histogram[safeBin]++;
+          document.getElementById("dsCountBadge").textContent = stateDS.hits.length;
+          stateDS.flyingParticles.splice(i, 1);
+          continue;
+        }
+        const slitY = fp.slit < 0 ? slit1Y : slit2Y;
+        const landY = centerY + fp.targetY * (screenH * 0.48);
+        let px, py;
+        if (fp.progress < 0.35) {
+          const f = fp.progress / 0.35;
+          px = sourceX + 10 + (barrierX - sourceX - 10) * f;
+          py = centerY + (slitY - centerY) * f;
+        } else {
+          const f = (fp.progress - 0.35) / 0.65;
+          px = barrierX + (screenX - barrierX) * f;
+          py = slitY + (landY - slitY) * f;
+        }
+        simCtx.fillStyle = "#10b981";
+        simCtx.beginPath();
+        simCtx.arc(px, py, 2.6, 0, Math.PI * 2);
+        simCtx.fill();
+      }
+
+      simCtx.fillStyle = "rgba(52, 211, 153, 0.88)";
+      for (let i = 0; i < stateDS.hits.length; i++) {
+        const h = stateDS.hits[i];
+        simCtx.fillRect(screenX + h.jitterX * (stripW * 0.42) - 1, centerY + h.yNorm * (screenH * 0.48) - 1, 2, 2);
+      }
+
+      if (histW > 42) {
+        simCtx.fillStyle = "rgba(15, 23, 42, 0.72)";
+        simCtx.fillRect(histX, screenTop, histW, screenH);
+        simCtx.strokeStyle = "#475569";
+        simCtx.strokeRect(histX, screenTop, histW, screenH);
+        simCtx.fillStyle = "#cbd5e1";
+        simCtx.fillText("Frinji", histX + histW / 2, 12);
+
+        const maxBin = Math.max(5, ...stateDS.histogram);
+        const binH = screenH / stateDS.histogram.length;
+        simCtx.fillStyle = "#10b981";
+        for (let b = 0; b < stateDS.histogram.length; b++) {
+          const barLen = (stateDS.histogram[b] / maxBin) * (histW - 6);
+          if (barLen > 0.5) simCtx.fillRect(histX + 2, screenTop + b * binH, barLen, Math.max(1.3, binH - 0.5));
+        }
+      }
+    }
+
+    function renderMod4Graph() {
+      const gLeft = 30, gRight = grW - 12, gTop = 14, gBottom = grH - 22;
+      const gW = gRight - gLeft, gH = gBottom - gTop;
+
+      graphCtx.fillStyle = "rgba(15, 23, 42, 0.72)";
+      graphCtx.fillRect(gLeft, gTop, gW, gH);
+      graphCtx.strokeStyle = "#475569";
+      graphCtx.lineWidth = 1.1;
+      graphCtx.beginPath();
+      graphCtx.moveTo(gLeft, gTop);
+      graphCtx.lineTo(gLeft, gBottom);
+      graphCtx.lineTo(gRight, gBottom);
+      graphCtx.stroke();
+
+      const momFactor = stateDS.momentumSlider / 55;
+      const fringeFreq = 10.5 * momFactor * stateDS.slitDistFactor;
+
+      graphCtx.strokeStyle = stateDS.detectorOn ? "#fbbf24" : "#10b981";
+      graphCtx.lineWidth = 2.2;
+      graphCtx.beginPath();
+      for (let px = 0; px <= gW; px += 2) {
+        const yNorm = (px / gW) * 2 - 1;
+        let intensityVal = 0;
+        if (stateDS.detectorOn) {
+          const s1 = Math.exp(-Math.pow((yNorm + 0.18 * stateDS.slitDistFactor) / 0.16, 2));
+          const s2 = Math.exp(-Math.pow((yNorm - 0.18 * stateDS.slitDistFactor) / 0.16, 2));
+          intensityVal = 0.5 * (s1 + s2);
+        } else {
+          const beta = yNorm * fringeFreq * 0.20;
+          const env = Math.abs(beta) < 1e-4 ? 1 : Math.pow(Math.sin(beta) / beta, 2);
+          intensityVal = env * Math.pow(Math.cos(yNorm * fringeFreq), 2);
+        }
+        const py = gBottom - intensityVal * (gH - 12);
+        if (px === 0) graphCtx.moveTo(gLeft + px, py);
+        else graphCtx.lineTo(gLeft + px, py);
+      }
+      graphCtx.stroke();
+
+      graphCtx.fillStyle = "#cbd5e1";
+      graphCtx.font = "600 9.5px Inter, sans-serif";
+      graphCtx.textAlign = "center";
+      graphCtx.fillText(
+        stateDS.detectorOn ? "Posisi Layar y (Tanpa Interferensi)" : "Posisi Layar y (d sin θ = mλ)",
+        (gLeft + gRight) / 2,
+        grH - 3
+      );
+    }
+
+    // ============================================================================
+    // RENDERER MODUL 5: PRINSIP KETIDAKPASTIAN HEISENBERG (DIFRAKSI CELAH TUNGGAL)
+    // ============================================================================
+    function renderMod5Sim() {
+      const slitA = stateHeis.slitWidth; // Δy = a
+      const beamColor = wavelengthToRGB(stateHeis.lambdaNm, 1);
+      const beamColorSoft = wavelengthToRGB(stateHeis.lambdaNm, 0.25);
+
+      const slitX = simW * 0.30;
+      const screenX = simW * 0.78;
+      const centerY = simH * 0.50;
+
+      // Lebar celah visual proporsional terhadap slider a (14px .. 64px)
+      const slitGapPx = 12 + slitA * 22;
+      const halfGap = slitGapPx / 2;
+
+      // Berkas foton/elektron datang dari kiri
+      const waveLenPx = 12 + (stateHeis.lambdaNm - 380) * 0.03;
+      const phaseShift = (animTime * 40) % waveLenPx;
+
+      simCtx.fillStyle = beamColorSoft;
+      simCtx.fillRect(16, centerY - halfGap, slitX - 16, slitGapPx);
+
+      simCtx.strokeStyle = beamColor;
+      simCtx.lineWidth = 1.6;
+      for (let x = 20 + phaseShift; x < slitX - 3; x += waveLenPx) {
+        simCtx.beginPath();
+        simCtx.moveTo(x, centerY - halfGap + 2);
+        simCtx.lineTo(x, centerY + halfGap - 2);
+        simCtx.stroke();
+      }
+
+      // Penghalang Celah Tunggal selebar a = Δy
+      simCtx.fillStyle = "#475569";
+      simCtx.fillRect(slitX - 4, 16, 8, centerY - halfGap - 16);
+      simCtx.fillRect(slitX - 4, centerY + halfGap, 8, simH - 16 - (centerY + halfGap));
+
+      // Penanda Δy = a
+      simCtx.strokeStyle = "#10b981";
+      simCtx.lineWidth = 1.8;
+      simCtx.beginPath();
+      simCtx.moveTo(slitX - 11, centerY - halfGap);
+      simCtx.lineTo(slitX - 11, centerY + halfGap);
+      simCtx.stroke();
+      simCtx.fillStyle = "#6ee7b7";
+      simCtx.font = "600 9.5px 'JetBrains Mono', monospace";
+      simCtx.textAlign = "right";
+      simCtx.fillText(`Δy=${formatID(slitA, 2)}a₀`, slitX - 15, centerY + 3);
+
+      // Kerucut difraksi & sebaran momentum transversal Δp_y ~ 1/a
+      const lambdaScale = stateHeis.lambdaNm / 500;
+      const spreadFactor = Math.min(0.95, (0.36 / slitA) * lambdaScale);
+      const maxSpreadY = (simH * 0.45) * spreadFactor;
+
+      const diffGrad = simCtx.createLinearGradient(slitX, centerY, screenX, centerY);
+      diffGrad.addColorStop(0, wavelengthToRGB(stateHeis.lambdaNm, 0.42));
+      diffGrad.addColorStop(1, wavelengthToRGB(stateHeis.lambdaNm, 0.08));
+      simCtx.fillStyle = diffGrad;
+      simCtx.beginPath();
+      simCtx.moveTo(slitX, centerY - halfGap);
+      simCtx.lineTo(screenX, centerY - maxSpreadY);
+      simCtx.lineTo(screenX, centerY + maxSpreadY);
+      simCtx.lineTo(slitX, centerY + halfGap);
+      simCtx.closePath();
+      simCtx.fill();
+
+      // Garis batas sebaran momentum Δp_y
+      simCtx.strokeStyle = "#fbbf24";
+      simCtx.lineWidth = 1.5;
+      simCtx.setLineDash([4, 3]);
+      simCtx.beginPath();
+      simCtx.moveTo(slitX, centerY);
+      simCtx.lineTo(screenX, centerY - maxSpreadY);
+      simCtx.moveTo(slitX, centerY);
+      simCtx.lineTo(screenX, centerY + maxSpreadY);
+      simCtx.stroke();
+      simCtx.setLineDash([]);
+
+      // Layar & kurva profil intensitas difraksi celah tunggal sinc^2
+      simCtx.strokeStyle = "#64748b";
+      simCtx.lineWidth = 2;
+      simCtx.beginPath();
+      simCtx.moveTo(screenX, 16);
+      simCtx.lineTo(screenX, simH - 16);
+      simCtx.stroke();
+
+      const profW = simW - screenX - 14;
+      simCtx.strokeStyle = beamColor;
+      simCtx.lineWidth = 2.2;
+      simCtx.beginPath();
+      for (let py = 18; py <= simH - 18; py += 2) {
+        const dyPx = py - centerY;
+        const beta = (dyPx / Math.max(12, maxSpreadY)) * Math.PI;
+        const sinc = Math.abs(beta) < 1e-4 ? 1 : Math.sin(beta) / beta;
+        const inten = sinc * sinc;
+        const px = screenX + inten * profW;
+        if (py === 18) simCtx.moveTo(px, py);
+        else simCtx.lineTo(px, py);
+      }
+      simCtx.stroke();
+
+      simCtx.fillStyle = "#fde68a";
+      simCtx.font = "600 9.5px 'JetBrains Mono', monospace";
+      simCtx.textAlign = "right";
+      simCtx.fillText(`Sebaran Δp_y = ${formatID(0.5 / slitA, 2)} ħ/a₀`, screenX - 8, 22);
+    }
+
+    function renderMod5Graph() {
+      // Grafik Batas Fundamental Ketidakpastian Heisenberg: Δx · Δp_x ≥ ħ / 2
+      const dx = stateHeis.slitWidth;
+      const dp = 0.5 / dx;
+
+      const gLeft = 34, gRight = grW - 12, gTop = 14, gBottom = grH - 22;
+      const gW = gRight - gLeft, gH = gBottom - gTop;
+      const maxDx = 2.6;
+      const maxDp = 1.5;
+
+      graphCtx.fillStyle = "rgba(15, 23, 42, 0.72)";
+      graphCtx.fillRect(gLeft, gTop, gW, gH);
+
+      graphCtx.save();
+      graphCtx.beginPath();
+      graphCtx.rect(gLeft, gTop, gW, gH);
+      graphCtx.clip();
+
+      // Wilayah Diizinkan Kuantum (Δx · Δp_x ≥ ħ/2)
+      graphCtx.fillStyle = "rgba(16, 185, 129, 0.16)";
+      graphCtx.beginPath();
+      graphCtx.moveTo(gLeft, gTop);
+      for (let px = 1; px <= gW; px += 2) {
+        const xVal = (px / gW) * maxDx;
+        const py = gBottom - ((0.5 / xVal) / maxDp) * gH;
+        graphCtx.lineTo(gLeft + px, py);
+      }
+      graphCtx.lineTo(gRight, gTop);
+      graphCtx.closePath();
+      graphCtx.fill();
+
+      // Wilayah Mustahil / Terlarang (Δx · Δp_x < ħ/2)
+      graphCtx.fillStyle = "rgba(244, 63, 94, 0.18)";
+      graphCtx.beginPath();
+      graphCtx.moveTo(gLeft, gBottom);
+      for (let px = 1; px <= gW; px += 2) {
+        const xVal = (px / gW) * maxDx;
+        const py = gBottom - ((0.5 / xVal) / maxDp) * gH;
+        graphCtx.lineTo(gLeft + px, Math.max(gTop, py));
+      }
+      graphCtx.lineTo(gRight, gBottom);
+      graphCtx.closePath();
+      graphCtx.fill();
+
+      // Kurva Hiperbola Batas Δx · Δp_x = ħ/2
+      graphCtx.strokeStyle = "#10b981";
+      graphCtx.lineWidth = 2.3;
+      graphCtx.beginPath();
+      for (let px = 1; px <= gW; px += 2) {
+        const xVal = (px / gW) * maxDx;
+        const py = gBottom - ((0.5 / xVal) / maxDp) * gH;
+        if (px === 1) graphCtx.moveTo(gLeft + px, py);
+        else graphCtx.lineTo(gLeft + px, py);
+      }
+      graphCtx.stroke();
+
+      // Titik keadaan saat ini
+      const curX = gLeft + (dx / maxDx) * gW;
+      const curY = gBottom - (dp / maxDp) * gH;
+      graphCtx.fillStyle = "#38bdf8";
+      graphCtx.beginPath();
+      graphCtx.arc(curX, curY, 4.8, 0, Math.PI * 2);
+      graphCtx.fill();
+      graphCtx.strokeStyle = "#ffffff";
+      graphCtx.lineWidth = 1.3;
+      graphCtx.stroke();
+
+      graphCtx.fillStyle = "#e0f2fe";
+      graphCtx.font = "600 8.5px 'JetBrains Mono', monospace";
+      graphCtx.textAlign = curX > gRight - 105 ? "right" : "left";
+      graphCtx.fillText(`(${formatID(dx, 2)}; ${formatID(dp, 2)}ħ)`, curX + (curX > gRight - 105 ? -6 : 6), Math.max(gTop + 12, curY - 6));
+
+      graphCtx.fillStyle = "#6ee7b7";
+      graphCtx.font = "600 9px Inter, sans-serif";
+      graphCtx.textAlign = "right";
+      graphCtx.fillText("Diizinkan Kuantum", gRight - 8, gTop + 14);
+      graphCtx.fillStyle = "#fda4af";
+      graphCtx.textAlign = "left";
+      graphCtx.fillText("Mustahil (Δx·Δp < ħ/2)", gLeft + 8, gBottom - 8);
+
+      graphCtx.restore();
+
+      graphCtx.strokeStyle = "#475569";
+      graphCtx.lineWidth = 1.1;
+      graphCtx.beginPath();
+      graphCtx.moveTo(gLeft, gTop);
+      graphCtx.lineTo(gLeft, gBottom);
+      graphCtx.lineTo(gRight, gBottom);
+      graphCtx.stroke();
+
+      graphCtx.fillStyle = "#cbd5e1";
+      graphCtx.font = "600 9.5px Inter, sans-serif";
+      graphCtx.textAlign = "center";
+      graphCtx.fillText("Ketidakpastian Posisi Δx (atau Δy)", (gLeft + gRight) / 2, grH - 3);
+    }
+
+    // ============================================================================
+    // LOOP ANIMASI UTAMA
+    // ============================================================================
+    function animate(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+      lastTimestamp = timestamp;
+      animTime += dt;
+
+      simCtx.clearRect(0, 0, simW, simH);
+      graphCtx.clearRect(0, 0, grW, grH);
+
+      if (activeTab === 0) {
+        renderMod1Sim(dt);
+        renderMod1Graph();
+      } else if (activeTab === 1) {
+        renderMod2Sim(dt);
+        renderMod2Graph();
+      } else if (activeTab === 2) {
+        renderMod3Sim(dt);
+        renderMod3Graph();
+      } else if (activeTab === 3) {
+        renderMod4Sim(dt);
+        renderMod4Graph();
+      } else if (activeTab === 4) {
+        renderMod5Sim();
+        renderMod5Graph();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.onload = function () {
+      resizeCanvases();
+      initPESpectrumBar();
+      updateBBState();
+      updatePEState();
+      updateCompState();
+      updateDSState();
+      updateHeisState();
+      switchTab(0);
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
